@@ -84,7 +84,7 @@
       return c.classList && (c.classList.contains("rv") || c.classList.contains("rv-clip") ||
         c.classList.contains("ind-col"));
     }) : [];
-    el.style.setProperty("--i", Math.max(0, Math.min(sibs.indexOf(el), 6)));
+    el.style.setProperty("--i", Math.max(0, Math.min(sibs.indexOf(el), 5)));
     io.observe(el);
   });
   /* force-reveal fallback: gallery must never stay blank */
@@ -230,6 +230,7 @@
       idx = (n + list.length) % list.length;
       var img = list[idx].querySelector("img");
       lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
+      if (!reduced) { lbImg.classList.remove("lb-swap"); void lbImg.offsetWidth; lbImg.classList.add("lb-swap"); }
       var cap = list[idx].querySelector("figcaption").textContent;
       lbCap.textContent = cap;
       lbCount.textContent = (idx + 1) + " / " + list.length;

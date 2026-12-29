@@ -449,3 +449,94 @@ dialog.lightbox:not([open]){display:none}
   .svc-row:hover .svc-photo img,.work-item:hover img{transform:none}
   .decide-opt:hover{transform:none}
 }
+
+/* v5.5 polish — subtle refinement only (transform/opacity, hover-capable pointers) */
+html.js .rv{transform:translateY(24px);transition-delay:calc(var(--i,0)*75ms)}
+html.js .rv.in{transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0)*75ms)}
+.sec-head h2{position:relative;padding-bottom:14px}
+.sec-head h2::after{content:"";position:absolute;bottom:0;inset-inline-start:0;width:56px;height:2px;
+  background:var(--sand);transform:scaleX(0);transform-origin:right;transition:transform .9s var(--ease-arch) .3s}
+[dir="ltr"] .sec-head h2::after{transform-origin:left}
+.sec-head.in h2::after,html:not(.js) .sec-head h2::after{transform:scaleX(1)}
+html.js .hero-sub{transition-delay:.48s!important}
+html.js .hero-cta{transition-delay:.6s!important}
+.hero-kicker::before{transform:scaleX(0);transform-origin:right;transition:transform .8s var(--ease-arch) .2s}
+[dir="ltr"] .hero-kicker::before{transform-origin:left}
+html.loaded .hero-kicker::before,html:not(.js) .hero-kicker::before{transform:scaleX(1)}
+.svc-row h4{transition:color .35s var(--ease)}
+.svc-more{position:relative;padding-bottom:2px}
+.svc-more::after{content:"";position:absolute;bottom:0;inset-inline-start:0;width:100%;height:1px;
+  background:var(--sand);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+[dir="ltr"] .svc-more::after{transform-origin:left}
+.work-item figcaption::after{content:"";display:block;width:34px;height:2px;background:var(--sand);
+  margin-top:8px;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+[dir="ltr"] .work-item figcaption::after{transform-origin:left}
+.mega img{transition:transform .45s var(--ease)}
+.mega b{transition:color .3s var(--ease)}
+.path-panel img{transition:transform .55s var(--ease)}
+.path-panel b{transition:color .35s var(--ease)}
+.chip{transition:border-color .3s,background .3s,color .3s,transform .3s var(--ease)}
+.footer ul a{position:relative;padding-bottom:2px;transition:color .3s}
+.footer ul a::after{content:"";position:absolute;bottom:0;inset-inline-start:0;width:100%;height:1px;
+  background:var(--sand);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+[dir="ltr"] .footer ul a::after{transform-origin:left}
+.decide-opt{position:relative;overflow:hidden}
+.decide-opt::after{content:"";position:absolute;top:0;inset-inline:0;height:2px;background:var(--sand);
+  transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+[dir="ltr"] .decide-opt::after{transform-origin:left}
+.decide-opt.sel::after{transform:scaleX(1)}
+.decide-opt b{transition:color .3s var(--ease)}
+.faq-q{transition:color .3s var(--ease)}
+.faq-a>div{opacity:0;transform:translateY(-6px);transition:opacity .4s var(--ease) .08s,transform .4s var(--ease) .08s}
+.faq-item.open .faq-a>div{opacity:1;transform:none}
+html:not(.js) .faq-a>div{opacity:1;transform:none}
+.filter-btn{transition:color .3s,transform .3s var(--ease)}
+.ind-col h3{transition:color .35s var(--ease)}
+.step .num{transition:color .4s var(--ease)}
+.step.on .num{color:var(--petrol2)}
+.lb-swap{animation:lbswap .38s var(--ease)}
+@keyframes lbswap{from{opacity:.35;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+.lightbox.open .lb-cap,.lightbox.open .lb-wa{animation:lbup .5s var(--ease) both}
+.lightbox.open .lb-wa{animation-delay:.08s}
+@keyframes lbup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+body.menu-open .mobile-menu-foot,body.menu-open .mobile-lang{animation:lbup .5s var(--ease) .38s both}
+.header-wa{position:relative;overflow:hidden;isolation:isolate}
+.header-wa::before{content:"";position:absolute;inset:0;background:var(--sand);z-index:-1;
+  transform:scaleX(0);transform-origin:right;transition:transform var(--t-ui) var(--ease-arch)}
+[dir="ltr"] .header-wa::before{transform-origin:left}
+
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{transform:translateY(-1px)}
+  .header-wa:hover{color:var(--ink)}
+  .header-wa:hover::before{transform:scaleX(1)}
+  .svc-row:hover h4{color:var(--petrol2)}
+  .svc-row:hover .svc-photo img{transform:scale(1.04)}
+  .svc-more:hover::after,.footer ul a:hover::after{transform:scaleX(1)}
+  .work-item:hover img{transform:scale(1.045)}
+  .work-item:hover figcaption::after{transform:scaleX(1)}
+  .mega a:hover img{transform:scale(1.05)}
+  .mega a:hover b{color:var(--petrol2)}
+  .path-panel:hover img{transform:scale(1.04)}
+  .path-panel:hover b{color:#E8D9BE}
+  .path-panel:hover .arrow{transform:translateY(4px)}
+  .chip:hover{transform:translateY(-1px);border-color:var(--sand)}
+  .decide-opt:hover{transform:translateY(-2px)}
+  .decide-opt:hover::after{transform:scaleX(1)}
+  .decide-opt:hover b{color:var(--petrol2)}
+  .faq-q:hover{color:var(--petrol2)}
+  .faq-q:hover .faq-icon{border-color:var(--sand)}
+  .filter-btn:hover{transform:translateY(-1px)}
+  .ind-col:hover h3{color:#E8D9BE}
+  .footer-phone:hover{color:#E8D9BE}
+  .lb-btn:hover{border-color:var(--sand)}
+}
+@media (hover:none){
+  .btn:hover,.chip:hover,.filter-btn:hover,.decide-opt:hover{transform:none}
+  .path-panel:hover img,.mega a:hover img{transform:none}
+  .path-panel:hover .arrow{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .sec-head h2::after,.hero-kicker::before,.faq-a>div{transform:none;opacity:1}
+  .lb-swap,.lightbox.open .lb-cap,.lightbox.open .lb-wa,
+  body.menu-open .mobile-menu-foot,body.menu-open .mobile-lang{animation:none}
+}
