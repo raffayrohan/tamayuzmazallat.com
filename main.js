@@ -1,5 +1,6 @@
 // مؤسسة شبكة التميز — light interactions only
 (function () {
+  document.documentElement.classList.add('js');
   var burger = document.getElementById('burger');
   var menu = document.getElementById('mobileMenu');
   if (burger && menu) {
