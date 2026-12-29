@@ -54,41 +54,91 @@
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
   doc.querySelectorAll(".rv,.rv-clip,.trust-item,.ind-col").forEach(function (el) {
     var sibs = el.parentElement ? [].slice.call(el.parentElement.children).filter(function (c) {
-      return c.classList && (c.classList.contains("rv") || c.classList.contains("trust-item") || c.classList.contains("ind-col"));
+      return c.classList && (c.classList.contains("rv") || c.classList.contains("rv-clip") ||
+        c.classList.contains("trust-item") || c.classList.contains("ind-col"));
     }) : [];
-    el.style.setProperty("--i", Math.min(sibs.indexOf(el), 6));
+    el.style.setProperty("--i", Math.max(0, Math.min(sibs.indexOf(el), 6)));
     io.observe(el);
   });
+  /* force-reveal fallback: gallery must never stay blank */
+  function forceReveal() {
+    doc.querySelectorAll(".rv-clip:not(.in)").forEach(function (el) { el.classList.add("in"); });
+  }
+  setTimeout(forceReveal, 2500);
 
   /* ---------- hero slideshow ---------- */
   var slides = [].slice.call(doc.querySelectorAll(".hero-slide"));
   var bars = [].slice.call(doc.querySelectorAll(".hero-bar"));
-  var cur = 0, timer = null;
+  var heroCap = doc.querySelector(".hero-cap");
+  var cur = 0, timer = null, heroVisible = true;
+  function setCap() {
+    if (!heroCap || !slides[cur]) return;
+    var t = slides[cur].dataset.caption || "";
+    if (heroCap.textContent === t) return;
+    heroCap.classList.add("fade");
+    setTimeout(function () { heroCap.textContent = t; heroCap.classList.remove("fade"); }, reduced ? 0 : 200);
+  }
   function go(n) {
     slides[cur].classList.remove("active"); bars[cur].classList.remove("active");
+    bars[cur].removeAttribute("aria-current");
     cur = (n + slides.length) % slides.length;
     slides[cur].classList.add("active");
     var b = bars[cur]; b.classList.remove("active"); void b.offsetWidth; b.classList.add("active");
+    b.setAttribute("aria-current", "true");
+    setCap();
   }
-  function start() { if (!reduced && slides.length > 1) timer = setInterval(function () { go(cur + 1); }, 6000); }
+  function start() {
+    stop();
+    if (!reduced && slides.length > 1 && heroVisible && !doc.hidden)
+      timer = setInterval(function () { go(cur + 1); }, 6000);
+  }
   function stop() { clearInterval(timer); timer = null; }
   if (slides.length) {
-    bars[0].classList.add("active"); start();
+    bars[0].classList.add("active"); bars[0].setAttribute("aria-current", "true");
+    if (heroCap) heroCap.textContent = slides[0].dataset.caption || "";
+    start();
     bars.forEach(function (b, i) {
-      b.addEventListener("click", function () { stop(); go(i); start(); });
+      b.addEventListener("click", function () { go(i); start(); });
     });
+    /* pause on hover WITHOUT restarting the current slide on leave */
     hero.addEventListener("pointerenter", function () { hero.classList.add("paused"); stop(); });
-    hero.addEventListener("pointerleave", function () { hero.classList.remove("paused"); go(cur); start(); });
+    hero.addEventListener("pointerleave", function () { hero.classList.remove("paused"); start(); });
+    doc.addEventListener("visibilitychange", function () { doc.hidden ? stop() : start(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        heroVisible = es[0].isIntersecting;
+        heroVisible ? start() : stop();
+      }, { threshold: 0.15 }).observe(hero);
+    }
+    var hx = null;
+    hero.addEventListener("touchstart", function (e) { hx = e.touches[0].clientX; }, { passive: true });
+    hero.addEventListener("touchend", function (e) {
+      if (hx === null) return;
+      var d = e.changedTouches[0].clientX - hx;
+      if (Math.abs(d) > 48) { go(lang === "ar" ? (d > 0 ? cur + 1 : cur - 1) : (d < 0 ? cur + 1 : cur - 1)); start(); }
+      hx = null;
+    }, { passive: true });
   }
 
   /* ---------- mega dropdown (click + Esc; hover via CSS) ---------- */
   var drop = doc.querySelector(".nav-drop");
   if (drop) {
-    drop.querySelector("button").addEventListener("click", function (e) {
-      e.stopPropagation(); drop.classList.toggle("open");
+    var dropBtn = drop.querySelector("button");
+    function setDrop(open) {
+      drop.classList.toggle("open", open);
+      dropBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    dropBtn.setAttribute("aria-expanded", "false");
+    dropBtn.addEventListener("click", function (e) {
+      e.stopPropagation(); setDrop(!drop.classList.contains("open"));
     });
-    doc.addEventListener("click", function () { drop.classList.remove("open"); });
-    doc.addEventListener("keydown", function (e) { if (e.key === "Escape") drop.classList.remove("open"); });
+    drop.addEventListener("focusout", function (e) {
+      if (!drop.contains(e.relatedTarget)) setDrop(false);
+    });
+    doc.addEventListener("click", function () { setDrop(false); });
+    doc.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && drop.classList.contains("open")) { setDrop(false); dropBtn.focus(); }
+    });
   }
 
   /* ---------- mobile menu ---------- */
@@ -109,16 +159,23 @@
   var items = [].slice.call(doc.querySelectorAll(".work-item"));
   function moveLine(btn) {
     if (!fLine || !btn) return;
-    fLine.style.left = btn.offsetLeft + "px";
-    fLine.style.width = btn.offsetWidth + "px";
+    var c = btn.parentElement.getBoundingClientRect(), r = btn.getBoundingClientRect();
+    fLine.style.left = (r.left - c.left) + "px";
+    fLine.style.top = (r.bottom - c.top - 2) + "px";
+    fLine.style.width = r.width + "px";
   }
   if (fBtns.length) {
+    fBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.classList.contains("is-active") ? "true" : "false"); });
     moveLine(doc.querySelector(".filter-btn.is-active"));
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () {
+      moveLine(doc.querySelector(".filter-btn.is-active"));
+    });
     addEventListener("resize", function () { moveLine(doc.querySelector(".filter-btn.is-active")); });
     fBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        fBtns.forEach(function (b) { b.classList.remove("is-active"); });
-        btn.classList.add("is-active"); moveLine(btn);
+        forceReveal();
+        fBtns.forEach(function (b) { b.classList.remove("is-active"); b.setAttribute("aria-pressed", "false"); });
+        btn.classList.add("is-active"); btn.setAttribute("aria-pressed", "true"); moveLine(btn);
         var f = btn.dataset.filter;
         items.forEach(function (it) {
           var show = f === "all" || it.dataset.cat === f;
@@ -138,14 +195,18 @@
   var lb = doc.querySelector(".lightbox");
   if (lb) {
     var lbImg = lb.querySelector("img"), lbCap = lb.querySelector(".lb-cap"),
-        lbCount = lb.querySelector(".lb-count"), list = [], idx = 0, lastFocus = null;
+        lbCount = lb.querySelector(".lb-count"), lbWa = lb.querySelector(".lb-wa"),
+        list = [], idx = 0, lastFocus = null;
     function visible() { return items.filter(function (i) { return !i.classList.contains("hide"); }); }
     function show(n) {
       idx = (n + list.length) % list.length;
       var img = list[idx].querySelector("img");
       lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
-      lbCap.textContent = list[idx].querySelector("figcaption").textContent;
+      var cap = list[idx].querySelector("figcaption").textContent;
+      lbCap.textContent = cap;
       lbCount.textContent = (idx + 1) + " / " + list.length;
+      if (lbWa) lbWa.href = WA + encodeURIComponent(
+        (lang === "ar" ? "السلام عليكم، أرغب في مشروع مشابه: " : "Hello, I would like a similar project: ") + cap);
     }
     function open(item) {
       list = visible(); lastFocus = doc.activeElement;
@@ -179,43 +240,69 @@
     lb.addEventListener("touchend", function (e) {
       if (tx === null) return;
       var d = e.changedTouches[0].clientX - tx;
-      if (Math.abs(d) > 48) show(d < 0 ? idx + 1 : idx - 1);
+      if (Math.abs(d) > 48) show(lang === "ar" ? (d > 0 ? idx + 1 : idx - 1) : (d < 0 ? idx + 1 : idx - 1));
       tx = null;
     }, { passive: true });
   }
 
-  /* ---------- decision help ---------- */
+  /* ---------- decision help: 3 taps (need -> area -> location) ---------- */
   var REC = {
     ar: {
-      shade: ["مظلات سيارات", "ظل ثابت فوق السيارة يحميها من شمس الرياض. أرسل صورة الموقف والمقاس التقريبي ونرتب المعاينة.", "السلام عليكم، أحتاج مظلة سيارات، أرغب في عرض سعر"],
-      privacy: ["سواتر خصوصية", "ساتر بارتفاع وخامة يناسبان السطح أو الحوش، حديد أو خشبية أو قماش أو لكسان.", "السلام عليكم، أحتاج سواتر خصوصية، أرغب في عرض سعر"],
-      seating: ["برجولات جلسات", "برجولة جلسة خارجية بتصميم يناسب مساحة موقعك، مع خيارات تغطية متعددة.", "السلام عليكم، أحتاج برجولة جلسة، أرغب في عرض سعر"],
-      storage: ["هناجر ومستودعات", "هيكل حديدي للتخزين أو التشغيل، بمواصفات تُكتب بنداً بنداً في عرض السعر.", "السلام عليكم، أحتاج هنجراً أو مستودعاً، أرغب في عرض سعر"]
+      shade: ["مظلات سيارات", "ظل ثابت فوق السيارة يحميها من شمس الرياض. أرسل صورة الموقف والمقاس التقريبي ونرتب المعاينة.", "مظلة سيارات"],
+      privacy: ["سواتر خصوصية", "ساتر بارتفاع وخامة يناسبان السطح أو الحوش، حديد أو خشبية أو قماش أو لكسان.", "سواتر خصوصية"],
+      seating: ["برجولات جلسات", "برجولة جلسة خارجية بتصميم يناسب مساحة موقعك، مع خيارات تغطية متعددة.", "برجولة جلسة"],
+      storage: ["هناجر ومستودعات", "هيكل حديدي للتخزين أو التشغيل، بمواصفات تُكتب بنداً بنداً في عرض السعر.", "هنجر أو مستودع"]
     },
     en: {
-      shade: ["Car shades", "Fixed shade over your car against the Riyadh sun. Send a photo of the parking spot and rough measurements, and we arrange a site visit.", "Hello, I need a car shade and would like a quote"],
-      privacy: ["Privacy screens", "A screen at the right height and material for your roof or yard — steel, wood-effect, fabric or Lexan.", "Hello, I need privacy screens and would like a quote"],
-      seating: ["Pergolas", "An outdoor seating pergola designed around your space, with several roofing options.", "Hello, I need a pergola and would like a quote"],
-      storage: ["Hangars & warehouses", "A steel structure for storage or operations, with specifications itemised in the written quote.", "Hello, I need a hangar or warehouse and would like a quote"]
+      shade: ["Car shades", "Fixed shade over your car against the Riyadh sun. Send a photo of the parking spot and rough measurements, and we arrange a site visit.", "a car shade"],
+      privacy: ["Privacy screens", "A screen at the right height and material for your roof or yard — steel, wood-effect, fabric or Lexan.", "privacy screens"],
+      seating: ["Pergolas", "An outdoor seating pergola designed around your space, with several roofing options.", "a pergola"],
+      storage: ["Hangars & warehouses", "A steel structure for storage or operations, with specifications itemised in the written quote.", "a hangar or warehouse"]
     }
   };
-  var dOpts = [].slice.call(doc.querySelectorAll(".decide-opt"));
   var dRes = doc.querySelector(".decide-result");
-  if (dOpts.length && dRes) {
+  if (dRes) {
     var swap = dRes.querySelector(".swap"), dTitle = dRes.querySelector("h3"),
-        dText = dRes.querySelector("p"), dBtn = dRes.querySelector(".btn");
-    function pick(key, btn) {
-      dOpts.forEach(function (b) { b.classList.toggle("sel", b === btn); });
-      var r = REC[lang][key];
-      swap.classList.remove("show");
-      setTimeout(function () {
-        dTitle.textContent = r[0]; dText.textContent = r[1];
-        dBtn.href = WA + encodeURIComponent(r[2]);
-        swap.classList.add("show");
-      }, reduced ? 0 : 220);
+        dText = dRes.querySelector("p:not(.tag)"), dBtn = dRes.querySelector(".btn");
+    var picked = { rec: "shade", area: "", place: "" };
+    function waText() {
+      var r = REC[lang][picked.rec], parts;
+      if (lang === "ar") {
+        parts = ["السلام عليكم، أحتاج " + r[2] + "، أرغب في عرض سعر"];
+        if (picked.area) parts.push("المساحة التقريبية: " + picked.area);
+        if (picked.place) parts.push("الموقع: " + picked.place);
+      } else {
+        parts = ["Hello, I need " + r[2] + " and would like a quote"];
+        if (picked.area) parts.push("Approx. area: " + picked.area);
+        if (picked.place) parts.push("Location: " + picked.place);
+      }
+      return parts.join(lang === "ar" ? "، " : ", ");
     }
-    dOpts.forEach(function (b) { b.addEventListener("click", function () { pick(b.dataset.rec, b); }); });
-    swap.classList.add("show");
+    function refresh(animate) {
+      var r = REC[lang][picked.rec];
+      function apply() {
+        dTitle.textContent = r[0]; dText.textContent = r[1];
+        dBtn.href = WA + encodeURIComponent(waText());
+        swap.classList.add("show");
+      }
+      if (animate && !reduced) { swap.classList.remove("show"); setTimeout(apply, 220); }
+      else apply();
+    }
+    doc.querySelectorAll(".decide-step").forEach(function (step) {
+      var key = step.dataset.step;
+      step.querySelectorAll(".decide-opt").forEach(function (b) {
+        b.setAttribute("aria-pressed", b.classList.contains("sel") ? "true" : "false");
+        b.addEventListener("click", function () {
+          step.querySelectorAll(".decide-opt").forEach(function (o) {
+            o.classList.toggle("sel", o === b);
+            o.setAttribute("aria-pressed", o === b ? "true" : "false");
+          });
+          picked[key] = key === "rec" ? b.dataset.rec : b.dataset.val;
+          refresh(key === "rec");
+        });
+      });
+    });
+    refresh(false);
   }
 
   /* ---------- process scroll-fill ---------- */
@@ -252,10 +339,11 @@
   if (chips.length && ctaBtn) {
     var base = ctaBtn.dataset.waBase || "";
     chips.forEach(function (chip) {
+      chip.setAttribute("aria-pressed", "false");
       chip.addEventListener("click", function () {
         var was = chip.classList.contains("sel");
-        chips.forEach(function (c) { c.classList.remove("sel"); });
-        if (!was) chip.classList.add("sel");
+        chips.forEach(function (c) { c.classList.remove("sel"); c.setAttribute("aria-pressed", "false"); });
+        if (!was) { chip.classList.add("sel"); chip.setAttribute("aria-pressed", "true"); }
         var msg = base + (was ? "" : chip.dataset.waSuffix);
         ctaBtn.href = WA + encodeURIComponent(msg);
       });
