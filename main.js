@@ -16,44 +16,61 @@
   var hero = doc.querySelector(".hero");
   var footer = doc.querySelector(".cta");
   var lastY = scrollY, ticking = false, acc = 0;
+  var coarse = matchMedia("(hover: none)").matches;
+  /* cached geometry: zero layout reads in the scroll handler */
+  var geo = { heroH: 0, footTop: 1e9, railTop: 0, railH: 1, vh: innerHeight, px: [] };
+  var pxEls = [].slice.call(doc.querySelectorAll("[data-parallax]"));
+  function measure() {
+    geo.vh = innerHeight;
+    geo.heroH = hero ? hero.offsetHeight : 0;
+    geo.footTop = footer ? footer.getBoundingClientRect().top + scrollY : 1e9;
+    var railEl = doc.querySelector(".process-rail");
+    if (railEl) { geo.railTop = railEl.getBoundingClientRect().top + scrollY; geo.railH = railEl.offsetHeight || 1; }
+    geo.px = pxEls.map(function (el) {
+      var r = el.parentElement.getBoundingClientRect();
+      return { el: el, mid: r.top + scrollY + r.height / 2, half: r.height / 2,
+               amt: parseFloat(el.dataset.parallax) || 0 };
+    });
+  }
+  var state = { scrolled: null, hidden: null, bar: null };
+  function setCls(el, cls, on, key) {
+    if (state[key] === on) return; state[key] = on; el.classList.toggle(cls, on);
+  }
   function onScroll() {
     ticking = false;
     var y = Math.max(0, scrollY);
-    /* solid background whenever past hero threshold, hidden or not */
-    header.classList.toggle("scrolled", y > 40);
+    setCls(header, "scrolled", y > 40, "scrolled");
     var dy = y - lastY;
-    if (y <= 250) { header.classList.remove("hidden"); acc = 0; }
-    else if (dy > 0) { acc = Math.max(0, acc) + dy; if (acc > 14) header.classList.add("hidden"); }
-    else if (dy < 0) { acc = Math.min(0, acc) + dy; if (acc < -8) header.classList.remove("hidden"); }
+    if (y <= 250) { setCls(header, "hidden", false, "hidden"); acc = 0; }
+    else if (dy > 0) { acc = Math.max(0, acc) + dy; if (acc > 14) setCls(header, "hidden", true, "hidden"); }
+    else if (dy < 0) { acc = Math.min(0, acc) + dy; if (acc < -8) setCls(header, "hidden", false, "hidden"); }
     lastY = y;
-    if (mobileBar && hero) {
-      var pastHero = y > hero.offsetHeight - 140;
-      var footTop = footer ? footer.getBoundingClientRect().top : 1e9;
-      mobileBar.classList.toggle("show", pastHero && footTop > innerHeight - 60);
-    }
-    try { parallax(); } catch (e) {}
-    try { processFill(); } catch (e) {}
+    if (mobileBar && hero)
+      setCls(mobileBar, "show", y > geo.heroH - 140 && geo.footTop - y > geo.vh - 60, "bar");
+    parallax(y);
+    processFill(y);
   }
-  addEventListener("scroll", function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
-  }, { passive: true });
-  addEventListener("pageshow", onScroll);
-  addEventListener("hashchange", function () { requestAnimationFrame(onScroll); });
-  addEventListener("resize", onScroll, { passive: true });
-  requestAnimationFrame(onScroll);
-  addEventListener("load", onScroll);
-  setTimeout(onScroll, 120); setTimeout(onScroll, 700);
+  function queue() { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }
+  addEventListener("scroll", queue, { passive: true });
+  function remeasure() { measure(); queue(); }
+  addEventListener("pageshow", remeasure);
+  addEventListener("hashchange", function () { requestAnimationFrame(remeasure); });
+  var rzT = null;
+  addEventListener("resize", function () { clearTimeout(rzT); rzT = setTimeout(remeasure, 120); }, { passive: true });
+  addEventListener("load", remeasure);
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(remeasure);
+  measure(); queue();
+  setTimeout(remeasure, 700);
 
-  /* ---------- parallax (transform only) ---------- */
-  var pxEls = [].slice.call(doc.querySelectorAll("[data-parallax]"));
-  function parallax() {
-    if (reduced) return;
-    pxEls.forEach(function (el) {
-      var r = el.parentElement.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      var p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-      el.style.transform = "translateY(" + (p * parseFloat(el.dataset.parallax)) + "px)";
-    });
+  /* ---------- parallax: transform only, desktop/hover pointers only ---------- */
+  function parallax(y) {
+    if (reduced || coarse || innerWidth <= 1100) return;
+    for (var i = 0; i < geo.px.length; i++) {
+      var it = geo.px[i], rel = it.mid - y;
+      if (rel < -it.half || rel > geo.vh + it.half) continue;
+      var p = (rel - geo.vh / 2) / geo.vh;
+      it.el.style.transform = "translateY(" + (p * it.amt).toFixed(1) + "px)";
+    }
   }
 
   /* ---------- reveals with stagger ---------- */
@@ -117,6 +134,7 @@
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (es) {
         heroVisible = es[0].isIntersecting;
+        hero.classList.toggle("off", !heroVisible);
         heroVisible ? start() : stop();
       }, { threshold: 0.15 }).observe(hero);
     }
@@ -170,7 +188,7 @@
   function moveLine(btn) {
     if (!fLine || !btn) return;
     var c = btn.parentElement.getBoundingClientRect(), r = btn.getBoundingClientRect();
-    fLine.style.left = (r.left - c.left) + "px";
+    fLine.style.transform = "translateX(" + (r.left - c.left) + "px)";
     fLine.style.top = (r.bottom - c.top - 2) + "px";
     fLine.style.width = r.width + "px";
   }
@@ -329,13 +347,20 @@
   var rail = doc.querySelector(".process-rail");
   var fill = doc.querySelector(".process-fill");
   var steps = [].slice.call(doc.querySelectorAll(".step"));
-  function processFill() {
+  var lastP = -1, lastStep = -1;
+  function processFill(y) {
     if (!rail || !fill) return;
-    var r = rail.getBoundingClientRect();
-    var p = Math.min(1, Math.max(0, (innerHeight * 0.78 - r.top) / r.height));
-    if (innerWidth <= 1100) fill.style.transform = "scaleY(" + p + ")";
-    else fill.style.transform = "scaleX(" + p + ")";
-    steps.forEach(function (s, i) { s.classList.toggle("on", p >= (i + 0.35) / steps.length); });
+    if (y === undefined) y = scrollY;
+    var p = Math.min(1, Math.max(0, (geo.vh * 0.78 - (geo.railTop - y)) / geo.railH));
+    if (Math.abs(p - lastP) < 0.002) return;
+    lastP = p;
+    fill.style.transform = (innerWidth <= 1100 ? "scaleY(" : "scaleX(") + p.toFixed(3) + ")";
+    var on = 0;
+    steps.forEach(function (st, i) { if (p >= (i + 0.35) / steps.length) on = i + 1; });
+    if (on !== lastStep) {
+      lastStep = on;
+      steps.forEach(function (st, i) { st.classList.toggle("on", i < on); });
+    }
   }
 
   /* ---------- FAQ accordion (one open) ---------- */
@@ -372,5 +397,5 @@
 
   var yr = doc.querySelector(".year");
   if (yr) yr.textContent = new Date().getFullYear();
-  onScroll();
+  queue();
 })();
