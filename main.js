@@ -15,24 +15,34 @@
   var mobileBar = doc.querySelector(".mobile-bar");
   var hero = doc.querySelector(".hero");
   var footer = doc.querySelector(".cta");
-  var lastY = scrollY, ticking = false;
+  var lastY = scrollY, ticking = false, acc = 0;
   function onScroll() {
-    var y = scrollY;
+    ticking = false;
+    var y = Math.max(0, scrollY);
+    /* solid background whenever past hero threshold, hidden or not */
     header.classList.toggle("scrolled", y > 40);
-    if (y > 250 && y > lastY + 4) header.classList.add("hidden");
-    else if (y < lastY - 4 || y <= 250) header.classList.remove("hidden");
+    var dy = y - lastY;
+    if (y <= 250) { header.classList.remove("hidden"); acc = 0; }
+    else if (dy > 0) { acc = Math.max(0, acc) + dy; if (acc > 14) header.classList.add("hidden"); }
+    else if (dy < 0) { acc = Math.min(0, acc) + dy; if (acc < -8) header.classList.remove("hidden"); }
     lastY = y;
     if (mobileBar && hero) {
       var pastHero = y > hero.offsetHeight - 140;
       var footTop = footer ? footer.getBoundingClientRect().top : 1e9;
       mobileBar.classList.toggle("show", pastHero && footTop > innerHeight - 60);
     }
-    parallax(); processFill();
-    ticking = false;
+    try { parallax(); } catch (e) {}
+    try { processFill(); } catch (e) {}
   }
   addEventListener("scroll", function () {
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
   }, { passive: true });
+  addEventListener("pageshow", onScroll);
+  addEventListener("hashchange", function () { requestAnimationFrame(onScroll); });
+  addEventListener("resize", onScroll, { passive: true });
+  requestAnimationFrame(onScroll);
+  addEventListener("load", onScroll);
+  setTimeout(onScroll, 120); setTimeout(onScroll, 700);
 
   /* ---------- parallax (transform only) ---------- */
   var pxEls = [].slice.call(doc.querySelectorAll("[data-parallax]"));
@@ -255,7 +265,8 @@
       renovation: ["ترميم وتشطيب", "نبدأ بفحص سبب المشكلة — تشقق أو تسرب أو تشطيب متعب من الحرارة — ثم تُكتب بنود الإصلاح. أرسل صوراً قريبة للمواضع المتضررة.", "ترميم"],
       hangar: ["هناجر هياكل حديدية", "هيكل واسع البحر للمستودعات والورش والمزارع. اختيار التكسية: صاج أو ساندوتش بانل معزول حسب حساسية ما بالداخل للحرارة.", "هنجر"],
       warehouse: ["مستودعات تخزين وتشغيل", "من الهيكل حتى الإغلاق، بارتفاع صافٍ يناسب الأرفف والرافعات. العزل الحراري خيار يُناقش حسب طبيعة البضاعة.", "مستودع"],
-      fencing: ["شبوك وتسوير", "تسوير حدود بأعمدة وشدّات تتحمل الرياح، وبوابات بمقاسات المعدات. اختيار الشبك يعتمد على طول الحد والغرض: حماية، خصوصية، أم تحديد ملكية.", "شبوك"]
+      panel: ["ساندويش بانل", "تكسية جدران وأسطح بألواح معزولة حرارياً للهناجر والمستودعات والمباني. يُناقش نوع العزل والسماكة حسب طبيعة المنشأة وحساسية ما بداخلها للحرارة.", "ساندويش بانل"],
+      fencing: ["شبوك وشبك زراعية", "تسوير حدود بأعمدة وشدّات تتحمل الرياح، وبوابات بمقاسات المعدات. اختيار الشبك يعتمد على طول الحد والغرض: حماية، خصوصية، أم تحديد ملكية.", "شبوك"]
     },
     en: {
       shade: ["Car & entrance shades", "Fixed shade over your car against the Riyadh sun. Material pairing: PVC or HDPE fabric for light, fast shade; Lexan or aluminium where you want rain and dust cover together.", "a shade"],
@@ -265,7 +276,8 @@
       renovation: ["Renovation & finishing", "We start by finding the cause — cracking, leaks, or finishes worn by heat — then scope the repair. Send close-up photos of the damaged areas.", "renovation work"],
       hangar: ["Steel hangars", "A wide-span frame for warehouses, workshops and farms. Cladding pairing: sheet or insulated sandwich panels, depending on how heat-sensitive the contents are.", "a hangar"],
       warehouse: ["Storage & operations warehouses", "From frame to cladding, with clear height for racking and forklifts. Thermal insulation is an option discussed against what you store.", "a warehouse"],
-      fencing: ["Fencing & boundaries", "Boundary fencing with posts and tensioning that stand up to wind, and gates sized for equipment. Mesh choice depends on boundary length and purpose: security, privacy, or marking ownership.", "fencing"]
+      panel: ["Sandwich panels", "Thermally insulated wall and roof panels for hangars, warehouses and buildings. Insulation type and thickness are discussed against the facility and how heat-sensitive its contents are.", "sandwich panels"],
+      fencing: ["Fencing & farm mesh", "Boundary fencing with posts and tensioning that stand up to wind, and gates sized for equipment. Mesh choice depends on boundary length and purpose: security, privacy, or marking ownership.", "fencing"]
     }
   };
   var dRes = doc.querySelector(".decide-result");

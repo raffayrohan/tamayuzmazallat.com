@@ -59,11 +59,9 @@ html.js .rv-clip.in figcaption{opacity:.92;transition:opacity .6s var(--ease) .3
   transition:background var(--t-ui) var(--ease-smooth),color var(--t-ui),transform var(--t-ui) var(--ease-arch)}
 .header.hidden{transform:translateY(-102%)}
 body.menu-open .header.hidden{transform:none}
-.header-in{display:flex;align-items:center;gap:28px;height:88px;transition:height .35s var(--ease)}
-.header.scrolled{background:rgba(14,42,43,.94);backdrop-filter:blur(14px);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.12)}
-.header.scrolled .header-in{height:64px}
-.logo{font-weight:700;font-size:1.25rem;line-height:1.2;white-space:nowrap;transition:font-size .35s var(--ease)}
-.header.scrolled .logo{font-size:1.1rem}
+.header-in{display:flex;align-items:center;gap:28px;height:72px}
+.header.scrolled{background:rgba(14,42,43,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.12)}
+.logo{font-weight:700;font-size:clamp(.92rem,2.6vw,1.18rem);line-height:1.25}
 .logo small{display:block;font-size:.68rem;font-weight:500;opacity:.75}
 [dir="ltr"] .logo small{letter-spacing:.14em}
 .nav{display:flex;align-items:center;gap:30px;margin-inline-start:auto}
