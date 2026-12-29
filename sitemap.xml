@@ -1,7 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://tamayuzmazallat.com/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://tamayuzmazallat.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tamayuzmazallat.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tamayuzmazallat.com/"/>
+  </url>
+  <url>
+    <loc>https://tamayuzmazallat.com/en/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar-SA" href="https://tamayuzmazallat.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tamayuzmazallat.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tamayuzmazallat.com/"/>
   </url>
 </urlset>
