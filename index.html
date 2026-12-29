@@ -51,6 +51,7 @@
 <body>
 <!-- PLACEHOLDER NUMBER: client phone not confirmed yet. Replace 966500000000 everywhere before launch. -->
 <!-- PLACEHOLDER PHOTOS: licensed stock (Pexels) stopgaps until client sends real work photos. Never caption as client projects. -->
+<!-- V3 «شبكة الظل»: sun slider, material picker, quote builder, blueprint hangar draw. Vanilla JS. -->
 
 <header class="header" id="header">
   <div class="container header-in">
@@ -59,344 +60,475 @@
       <span class="logo-text"><small>مؤسسة</small><strong>شبكة التميز</strong></span>
     </a>
     <nav class="nav" aria-label="التنقل الرئيسي">
-      <a href="#services">خدماتنا</a>
-      <a href="/gallery/">معرض الأعمال</a>
-      <a href="/service-areas/">مناطق الخدمة</a>
-      <a href="/about/">من نحن</a>
+      <a href="#residential">خدمات الفلل</a>
+      <a href="#industrial">الهناجر والمستودعات</a>
+      <a href="#picker">اختر خامتك</a>
+      <a href="#gallery">المعرض</a>
+      <a href="#faq">الأسئلة</a>
     </nav>
     <div class="header-cta">
       <a class="btn btn-wa btn-sm" href="https://wa.me/966500000000" target="_blank" rel="noopener">واتساب</a>
       <a class="btn btn-outline btn-sm" href="tel:+966500000000">اتصل الآن</a>
     </div>
-    <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <div class="mobile-menu" id="mobileMenu" hidden>
   <nav aria-label="قائمة الجوال">
-    <a href="#services">خدماتنا</a>
-    <a href="/gallery/">معرض الأعمال</a>
-    <a href="/service-areas/">مناطق الخدمة</a>
-    <a href="/about/">من نحن</a>
-    <a href="/contact/">تواصل معنا</a>
+    <a href="#residential">خدمات الفلل والمنازل</a>
+    <a href="#industrial">الهناجر والمستودعات</a>
+    <a href="#picker">اختر خامتك</a>
+    <a href="#quote">جهّز طلبك</a>
+    <a href="#gallery">المعرض</a>
+    <a href="#faq">الأسئلة الشائعة</a>
   </nav>
   <div class="btn-pair">
-          <a class="btn btn-wa" href="https://wa.me/966500000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>واتساب</a>
-          <a class="btn btn-call" href="tel:+966500000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>اتصل الآن</a>
-        </div>
+    <a class="btn btn-wa" href="https://wa.me/966500000000" target="_blank" rel="noopener">واتساب</a>
+    <a class="btn btn-call" href="tel:+966500000000">اتصل الآن</a>
+  </div>
 </div>
 
+<aside class="side-index" id="sideIndex" aria-hidden="true">
+  <span class="side-num" id="sideNum">٠١</span>
+  <span class="side-name" id="sideName">البداية</span>
+  <span class="side-line"></span>
+</aside>
+
 <main>
-  <!-- HERO full-bleed -->
-  <section class="hero">
-    <img class="hero-img" src="/images/hero-pergola.webp" width="1600" height="1050" fetchpriority="high" alt="برجولة ومظلات جلسات خارجية لفلل الرياض">
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <span class="hero-ghost" aria-hidden="true">٠١</span>
-    <div class="container hero-in">
-      <div class="hero-text">
-        <p class="eyebrow">مؤسسة شبكة التميز · الرياض وجميع مناطق المملكة</p>
-        <h1>مظلات وسواتر <span class="accent">الرياض</span></h1>
-        <p class="lead">مؤسسة شبكة التميز تركّب المظلات والسواتر والبرجولات والهناجر في الرياض وجميع مناطق المملكة، وتبدأ كل مشروع بمعاينة وأخذ مقاسات ثم عرض سعر مكتوب عبر واتساب.</p>
-        <div class="btn-pair">
-          <a class="btn btn-wa" href="https://wa.me/966500000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>أرسل صورة موقعك</a>
-          <a class="btn btn-call" href="tel:+966500000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>اتصل الآن</a>
-        </div>
-        <p class="trust-line">٨ خدمات تحت سقف واحد<span></span>عرض سعر مكتوب قبل التنفيذ<span></span>معاينة ومقاسات على الطبيعة</p>
+<!-- ============ HERO — حرّك الشمس ============ -->
+<section class="hero" id="top" data-index="٠١" data-name="البداية">
+  <img class="hero-img" src="/images/hero-pergola.webp" width="1600" height="1050" fetchpriority="high" alt="برجولة ومظلات جلسات خارجية لفلل الرياض">
+  <div class="hero-warm" aria-hidden="true"></div>
+  <div class="hero-slats" aria-hidden="true"></div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <span class="hero-ghost" aria-hidden="true">شبكة</span>
+  <div class="container hero-in">
+    <div class="hero-text">
+      <p class="eyebrow"><span class="eyebrow-rule"></span>مؤسسة شبكة التميز · الرياض وجميع مناطق المملكة</p>
+      <h1>مظلات وسواتر <span class="accent">الرياض</span></h1>
+      <p class="lead">نركّب المظلات والسواتر والبرجولات والهناجر في الرياض وجميع مناطق المملكة، ونبدأ كل مشروع بمعاينة وأخذ مقاسات ثم عرض سعر مكتوب عبر واتساب.</p>
+      <div class="btn-pair">
+        <a class="btn btn-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B5%D9%88%D8%B1%D8%A9%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D9%84%D8%B7%D9%84%D8%A8%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>أرسل صورة موقعك</a>
+        <a class="btn btn-ghost" href="tel:+966500000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>اتصل الآن</a>
       </div>
+      <p class="trust-line">٨ خدمات تحت سقف واحد<span></span>عرض سعر مكتوب قبل التنفيذ<span></span>معاينة ومقاسات على الطبيعة</p>
     </div>
-    <div class="hero-jump">
-      <div class="container hero-jump-in">
-        <a href="#residential">خدمات الفلل والمنازل <span aria-hidden="true">↓</span></a>
-        <a href="#industrial">الهناجر والمستودعات <span aria-hidden="true">↓</span></a>
-      </div>
+  </div>
+  <div class="sun-dock">
+    <div class="container sun-in">
+      <label class="sun-label" for="sunRange"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></g></svg>حرّك الشمس<span class="sun-now" id="sunNow">العصر</span></label>
+      <input class="sun-range" id="sunRange" type="range" min="0" max="100" value="68" step="1" aria-label="حرّك الشمس لترى كيف يتحرك ظل الشرائح">
+      <div class="sun-marks" aria-hidden="true"><span>المغرب</span><span>العصر</span><span>الظهر</span><span>الصباح</span></div>
     </div>
-  </section>
+  </div>
+  <div class="hero-rail">
+    <div class="container hero-rail-in">
+      <a href="#residential">خدمات الفلل والمنازل <span aria-hidden="true">↓</span></a>
+      <a href="#industrial">الهناجر والمستودعات <span aria-hidden="true">↓</span></a>
+      <span class="rail-meta">التغطية: الرياض وجميع مناطق المملكة</span>
+      <span class="rail-meta coords" dir="ltr">24.7136° N — 46.6753° E</span>
+    </div>
+  </div>
+</section>
 
-  <!-- SERVICES -->
-  <section class="section services" id="services">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="big-num" aria-hidden="true">٠١</span>
-        <div>
-          <p class="label">خدماتنا</p>
-          <h2>ثماني خدمات، مقاول واحد</h2>
-          <p class="section-lead">من مظلة سيارة أمام الفيلا إلى هنجر كامل للمزرعة أو المشروع، كل خدمة تبدأ بمعاينة ومقاسات وتنتهي بعرض سعر مكتوب قبل أن نبدأ.</p>
-        </div>
-      </div>
-      <h3 class="track-title" id="residential"><span>القطاع السكني والفلل</span></h3>
-      <div class="services-grid">
-        <article class="card card-wide reveal">
-          <a class="card-media" href="/mazallat-riyadh/"><img src="/images/mazallat-car.webp" width="800" height="600" loading="lazy" alt="مظلة سيارات تحت هيكل مظلل في الرياض"><span class="card-num" aria-hidden="true">٠١</span></a>
-          <div class="card-body">
-            <h3>مظلات</h3>
-            <p>مظلات سيارات تحمي سيارتك من شمس الرياض، مفصّلة على مقاس موقفك.</p>
-            <span class="card-tags">سيارات · قماش PVC · شينكو · لكسان · كابولي</span>
-            <div class="card-actions">
-              <a class="card-link" href="/mazallat-riyadh/">تركيب مظلات سيارات في الرياض ←</a>
-              <a class="card-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D9%85%D8%B8%D9%84%D8%A7%D8%AA%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6.%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9." target="_blank" rel="noopener">اطلب عبر واتساب</a>
-            </div>
-          </div>
-        </article>
-        <article class="card card-offset reveal">
-          <a class="card-media" href="/sawatir-riyadh/"><img src="/images/sawatir-slats.webp" width="800" height="600" loading="lazy" alt="سواتر شرائح للخصوصية في الرياض"><span class="card-num" aria-hidden="true">٠٢</span></a>
-          <div class="card-body">
-            <h3>سواتر</h3>
-            <p>خصوصية كاملة لحوشك وسطحك، بتوازن بين حجب الرؤية والتهوية.</p>
-            <span class="card-tags">حديد · خشبية · قماش · لكسان · أحواش وأسطح</span>
-            <div class="card-actions">
-              <a class="card-link" href="/sawatir-riyadh/">تركيب سواتر في الرياض ←</a>
-              <a class="card-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B3%D9%88%D8%A7%D8%AA%D8%B1%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6.%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9." target="_blank" rel="noopener">اطلب عبر واتساب</a>
-            </div>
-          </div>
-        </article>
-        <article class="card  reveal">
-          <a class="card-media" href="/barjolat-riyadh/"><img src="/images/barjolat-shadows.webp" width="800" height="600" loading="lazy" alt="برجولة بشرائح تظليل وجلسة خارجية في الرياض"><span class="card-num" aria-hidden="true">٠٣</span></a>
-          <div class="card-body">
-            <h3>برجولات</h3>
-            <p>جلسات خارجية مظللة للحدائق والأسطح، بتصميم يناسب مساحتك.</p>
-            <span class="card-tags">حديد · خشب · ألمنيوم · لكسان · جلسات خارجية</span>
-            <div class="card-actions">
-              <a class="card-link" href="/barjolat-riyadh/">تركيب برجولات في الرياض ←</a>
-              <a class="card-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A8%D8%B1%D8%AC%D9%88%D9%84%D8%A7%D8%AA%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6.%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9." target="_blank" rel="noopener">اطلب عبر واتساب</a>
-            </div>
-          </div>
-        </article>
-        <article class="card card-offset reveal">
-          <a class="card-media" href="/qarmid-riyadh/"><img src="/images/qarmid-roof.webp" width="800" height="600" loading="lazy" alt="سطح قرميد أحمر لفيلا في الرياض"><span class="card-num" aria-hidden="true">٠٤</span></a>
-          <div class="card-body">
-            <h3>قرميد</h3>
-            <p>أسطح قرميد للفلل والملاحق، مع العوازل أو بدونها حسب حالة السطح.</p>
-            <span class="card-tags">وطني · إسباني · إيطالي · معدني</span>
-            <div class="card-actions">
-              <a class="card-link" href="/qarmid-riyadh/">تركيب قرميد في الرياض ←</a>
-              <a class="card-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D9%82%D8%B1%D9%85%D9%8A%D8%AF%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6.%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9." target="_blank" rel="noopener">اطلب عبر واتساب</a>
-            </div>
-          </div>
-        </article>
-        <article class="card  reveal">
-          <a class="card-media" href="/tarmim-riyadh/"><img src="/images/tarmim-interior.webp" width="800" height="600" loading="lazy" alt="مجلس داخلي بعد أعمال الترميم في الرياض"><span class="card-num" aria-hidden="true">٠٥</span></a>
-          <div class="card-body">
-            <h3>ترميم</h3>
-            <p>أعمال ترميم للمنازل والمباني بعد معاينة وتحديد نطاق العمل بالبنود.</p>
-            <span class="card-tags">منازل · مباني · أسطح</span>
-            <div class="card-actions">
-              <a class="card-link" href="/tarmim-riyadh/">ترميم مباني ومنازل في الرياض ←</a>
-              <a class="card-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D8%B1%D9%85%D9%8A%D9%85%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6.%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9." target="_blank" rel="noopener">اطلب عبر واتساب</a>
-            </div>
-          </div>
-        </article>
-      </div>
-      <h3 class="track-title" id="industrial"><span>القطاع التجاري والصناعي</span></h3>
-      <div class="services-grid services-grid-3">
-        <article class="card  reveal">
-          <a class="card-media" href="/hanajer-riyadh/"><img src="/images/hanajer-hall.webp" width="800" height="600" loading="lazy" alt="هنجر بهيكل حديدي واسع في الرياض"><span class="card-num" aria-hidden="true">٠٦</span></a>
-          <div class="card-body">
-            <h3>هناجر</h3>
-            <p>هياكل حديدية وتغطية للمزارع والورش والمشاريع، من الهيكل حتى التسليم.</p>
-            <span class="card-tags">شينكو · ساندوتش بانل · حديد · مزارع</span>
-            <div class="card-actions">
-              <a class="card-link" href="/hanajer-riyadh/">تركيب هناجر في الرياض ←</a>
-              <a class="card-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D9%87%D9%86%D8%A7%D8%AC%D8%B1%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6.%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9." target="_blank" rel="noopener">اطلب عبر واتساب</a>
-            </div>
-          </div>
-        </article>
-        <article class="card card-offset reveal">
-          <a class="card-media" href="/mustawdaat-riyadh/"><img src="/images/mustawdaat-racking.webp" width="800" height="600" loading="lazy" alt="مستودع تخزين بأرفف حديدية في الرياض"><span class="card-num" aria-hidden="true">٠٧</span></a>
-          <div class="card-body">
-            <h3>مستودعات</h3>
-            <p>مستودعات تخزين للشركات بهياكل حديدية معزولة، تُحدد مواصفتها حسب بضاعتك.</p>
-            <span class="card-tags">تخزين · شركات · هياكل معزولة</span>
-            <div class="card-actions">
-              <a class="card-link" href="/mustawdaat-riyadh/">بناء مستودعات في الرياض ←</a>
-              <a class="card-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D9%85%D8%B3%D8%AA%D9%88%D8%AF%D8%B9%D8%A7%D8%AA%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6.%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9." target="_blank" rel="noopener">اطلب عبر واتساب</a>
-            </div>
-          </div>
-        </article>
-        <article class="card  reveal">
-          <a class="card-media" href="/shubook-riyadh/"><img src="/images/shubook-fence.webp" width="800" height="600" loading="lazy" alt="شبوك مجلفنة لتسوير الأراضي والمزارع في الرياض"><span class="card-num" aria-hidden="true">٠٨</span></a>
-          <div class="card-body">
-            <h3>شبوك</h3>
-            <p>تسوير المزارع والأراضي والملاعب بشبك مجلفن مع الأعمدة والبوابات.</p>
-            <span class="card-tags">مزارع · أمنية · ملاعب · بوابات</span>
-            <div class="card-actions">
-              <a class="card-link" href="/shubook-riyadh/">تركيب شبوك في الرياض ←</a>
-              <a class="card-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B4%D8%A8%D9%88%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6.%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9." target="_blank" rel="noopener">اطلب عبر واتساب</a>
-            </div>
-          </div>
-        </article>
+<!-- coverage ticker -->
+<div class="ticker" aria-label="مناطق الخدمة">
+  <div class="ticker-track" id="tickerTrack">
+    <span>شمال الرياض</span><i>+</i><span>شرق الرياض</span><i>+</i><span>غرب الرياض</span><i>+</i><span>وسط وجنوب الرياض</span><i>+</i><span>الملقا</span><i>+</i><span>النرجس</span><i>+</i><span>الياسمين</span><i>+</i><span>حطين</span><i>+</i><span>القيروان</span><i>+</i><span>جميع مناطق المملكة</span><i>+</i>
+  </div>
+</div>
+
+<!-- ============ TRACK INDEX ============ -->
+<section class="tracks reg" data-index="٠٢" data-name="الخدمات">
+  <a class="track-strip" href="#residential">
+    <img src="/images/featured-pergola-seating.webp" width="1200" height="900" loading="lazy" alt="برجولة جلسات خارجية مظللة في الرياض">
+    <span class="track-shade" aria-hidden="true"></span>
+    <span class="track-in container"><span class="track-num">٠١</span><span class="track-txt"><strong>القطاع السكني والفلل</strong><small>مظلات · سواتر · برجولات · قرميد · ترميم</small></span><span class="track-arrow" aria-hidden="true">←</span></span>
+  </a>
+  <a class="track-strip" href="#industrial">
+    <img src="/images/industrial-hall.webp" width="1600" height="900" loading="lazy" alt="هنجر ومستودع بهيكل حديدي في الرياض">
+    <span class="track-shade" aria-hidden="true"></span>
+    <span class="track-in container"><span class="track-num">٠٢</span><span class="track-txt"><strong>القطاع التجاري والصناعي</strong><small>هناجر · مستودعات · شبوك</small></span><span class="track-arrow" aria-hidden="true">←</span></span>
+  </a>
+</section>
+
+<!-- ============ RESIDENTIAL SERVICES ============ -->
+<section class="section services reg" id="residential" data-index="٠٢" data-name="خدمات الفلل">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="big-num" aria-hidden="true">٠٢</span>
+      <div>
+        <p class="label">القطاع السكني والفلل</p>
+        <h2>ثماني خدمات، مقاول واحد</h2>
+        <p class="section-lead">من مظلة سيارة أمام الفيلا إلى هنجر كامل للمزرعة أو المشروع، كل خدمة تبدأ بمعاينة ومقاسات وتنتهي بعرض سعر مكتوب قبل أن نبدأ.</p>
       </div>
     </div>
-  </section>
-
-  <!-- FEATURED RESIDENTIAL overlap -->
-  <section class="section band-sand featured">
-    <div class="container featured-in">
-      <figure class="featured-photo reveal">
-        <img src="/images/featured-pergola-seating.webp" width="1200" height="900" loading="lazy" alt="برجولة جلسات خارجية مظللة في الرياض">
-        <figcaption>برجولات وجلسات خارجية</figcaption>
-      </figure>
-      <div class="featured-card reveal">
-        <p class="label">٠٢ / للمنازل والفلل</p>
-        <h2>اختر الخامة حسب مشكلتك، لا حسب الإعلان</h2>
-        <p>سيارة تتبهت صبغتها تحت الشمس، أو حوش مكشوف على الجيران، أو جلسة لا تُستخدم إلا بعد المغرب. كل مشكلة لها خامة أنسب: القماش يهوّي ويظلّل، اللكسان يدخل الضوء ويحجب المطر، والساتر المغلق يحجب الرؤية كاملة بينما الشرائح تترك الهواء يمر.</p>
-        <p>في المعاينة نشرح لك الفرق بين الخامات بصراحة، وتُكتب الخامة المختارة وسماكتها في عرض السعر قبل التنفيذ.</p>
-        <div class="chips">
-          <a class="chip" href="/mazallat-riyadh/">مظلات قماش PVC</a>
-          <a class="chip" href="/mazallat-riyadh/">مظلات لكسان</a>
-          <a class="chip" href="/sawatir-riyadh/">سواتر حديد وخشبية</a>
+    <div class="rows">
+      <article class="row reveal">
+        <span class="row-num" aria-hidden="true">٠١</span>
+        <div class="row-body">
+          <h3>مظلات</h3>
+          <p>مظلات سيارات تحمي سيارتك من شمس الرياض، مفصّلة على مقاس موقفك.</p>
+          <span class="row-tags">سيارات · قماش PVC · شينكو · لكسان · كابولي</span>
+          <div class="row-actions">
+            <a class="text-link" href="/mazallat-riyadh/">تركيب مظلات سيارات في الرياض <span class="arr" aria-hidden="true">←</span></a>
+            <a class="row-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D9%85%D8%B8%D9%84%D8%A7%D8%AA%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6.%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9." target="_blank" rel="noopener">اطلب عبر واتساب</a>
+          </div>
         </div>
-        <div class="btn-pair">
-          <a class="btn btn-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D9%85%D8%B8%D9%84%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%B3%D9%88%D8%A7%D8%AA%D8%B1%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6.%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>أرسل صورة موقعك</a>
-          <a class="btn btn-call" href="tel:+966500000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>اتصل الآن</a>
+        <a class="row-media curtain" href="/mazallat-riyadh/" aria-label="تركيب مظلات سيارات في الرياض"><img src="/images/mazallat-car.webp" width="800" height="600" loading="lazy" alt="مظلة سيارات تحت هيكل مظلل في الرياض"><span class="row-slats" aria-hidden="true"></span></a>
+      </article>
+      <article class="row reveal">
+        <span class="row-num" aria-hidden="true">٠٢</span>
+        <div class="row-body">
+          <h3>سواتر</h3>
+          <p>خصوصية كاملة لحوشك وسطحك، بتوازن بين حجب الرؤية والتهوية.</p>
+          <span class="row-tags">حديد · خشبية · قماش · لكسان · أحواش وأسطح</span>
+          <div class="row-actions">
+            <a class="text-link" href="/sawatir-riyadh/">تركيب سواتر في الرياض <span class="arr" aria-hidden="true">←</span></a>
+            <a class="row-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B3%D9%88%D8%A7%D8%AA%D8%B1%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6.%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9." target="_blank" rel="noopener">اطلب عبر واتساب</a>
+          </div>
+        </div>
+        <a class="row-media curtain" href="/sawatir-riyadh/" aria-label="تركيب سواتر في الرياض"><img src="/images/sawatir-slats.webp" width="800" height="600" loading="lazy" alt="سواتر شرائح للخصوصية في الرياض"><span class="row-slats" aria-hidden="true"></span></a>
+      </article>
+      <article class="row reveal">
+        <span class="row-num" aria-hidden="true">٠٣</span>
+        <div class="row-body">
+          <h3>برجولات</h3>
+          <p>جلسات خارجية مظللة للحدائق والأسطح، بتصميم يناسب مساحتك.</p>
+          <span class="row-tags">حديد · خشب · ألمنيوم · لكسان · جلسات خارجية</span>
+          <div class="row-actions">
+            <a class="text-link" href="/barjolat-riyadh/">تركيب برجولات في الرياض <span class="arr" aria-hidden="true">←</span></a>
+            <a class="row-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A8%D8%B1%D8%AC%D9%88%D9%84%D8%A7%D8%AA%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6.%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9." target="_blank" rel="noopener">اطلب عبر واتساب</a>
+          </div>
+        </div>
+        <a class="row-media curtain" href="/barjolat-riyadh/" aria-label="تركيب برجولات في الرياض"><img src="/images/barjolat-shadows.webp" width="800" height="600" loading="lazy" alt="برجولة بشرائح تظليل وجلسة خارجية في الرياض"><span class="row-slats" aria-hidden="true"></span></a>
+      </article>
+      <article class="row reveal">
+        <span class="row-num" aria-hidden="true">٠٤</span>
+        <div class="row-body">
+          <h3>قرميد</h3>
+          <p>أسطح قرميد للفلل والملاحق، مع العوازل أو بدونها حسب حالة السطح.</p>
+          <span class="row-tags">وطني · إسباني · إيطالي · معدني</span>
+          <div class="row-actions">
+            <a class="text-link" href="/qarmid-riyadh/">تركيب قرميد في الرياض <span class="arr" aria-hidden="true">←</span></a>
+            <a class="row-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D9%82%D8%B1%D9%85%D9%8A%D8%AF%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6.%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9." target="_blank" rel="noopener">اطلب عبر واتساب</a>
+          </div>
+        </div>
+        <a class="row-media curtain" href="/qarmid-riyadh/" aria-label="تركيب قرميد في الرياض"><img src="/images/qarmid-roof.webp" width="800" height="600" loading="lazy" alt="سطح قرميد أحمر لفيلا في الرياض"><span class="row-slats" aria-hidden="true"></span></a>
+      </article>
+      <article class="row reveal">
+        <span class="row-num" aria-hidden="true">٠٥</span>
+        <div class="row-body">
+          <h3>ترميم</h3>
+          <p>أعمال ترميم للمنازل والمباني بعد معاينة وتحديد نطاق العمل بالبنود.</p>
+          <span class="row-tags">منازل · مباني · أسطح</span>
+          <div class="row-actions">
+            <a class="text-link" href="/tarmim-riyadh/">ترميم مباني ومنازل في الرياض <span class="arr" aria-hidden="true">←</span></a>
+            <a class="row-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AA%D8%B1%D9%85%D9%8A%D9%85%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6.%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9." target="_blank" rel="noopener">اطلب عبر واتساب</a>
+          </div>
+        </div>
+        <a class="row-media curtain" href="/tarmim-riyadh/" aria-label="ترميم مباني ومنازل في الرياض"><img src="/images/tarmim-interior.webp" width="800" height="600" loading="lazy" alt="مجلس داخلي بعد أعمال الترميم في الرياض"><span class="row-slats" aria-hidden="true"></span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MATERIAL PICKER ============ -->
+<section class="section band-sand reg" id="picker" data-index="٠٣" data-name="اختر خامتك">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="big-num" aria-hidden="true">٠٣</span>
+      <div>
+        <p class="label">اختر خامتك</p>
+        <h2>الخامة تُختار حسب مشكلتك، لا حسب الإعلان</h2>
+        <p class="section-lead">اضغط على خامة لترى أين تناسب وأين لا تناسب. هذه خيارات نناقشها معك في المعاينة، وتُكتب الخامة المختارة في عرض السعر قبل التنفيذ.</p>
+      </div>
+    </div>
+    <div class="picker reveal">
+      <div class="picker-chips" role="tablist" aria-label="الخامات">
+        <button class="p-chip is-on" data-mat="lexan" role="tab" aria-selected="true">لكسان</button>
+        <button class="p-chip" data-mat="panel" role="tab" aria-selected="false">ساندوتش بانل</button>
+        <button class="p-chip" data-mat="steel" role="tab" aria-selected="false">حديد</button>
+        <button class="p-chip" data-mat="wpc" role="tab" aria-selected="false">خشب / WPC</button>
+        <button class="p-chip" data-mat="tiles" role="tab" aria-selected="false">قرميد</button>
+      </div>
+      <div class="picker-stage">
+        <figure class="picker-photo curtain"><img id="matImg" src="/images/barjolat-shadows.webp" width="800" height="600" loading="lazy" alt="خامة اللكسان في برجولات ومظلات الرياض"><figcaption id="matCap">لكسان — برجولات ومظلات جلسات</figcaption></figure>
+        <div class="picker-info">
+          <h3 id="matTitle">لكسان</h3>
+          <p id="matDesc">ألواح شفافة أو نصف شفافة تدخل الضوء الطبيعي وتحجب المطر والغبار، مناسبة للجلسات التي تريدها مضيئة لا معتمة.</p>
+          <dl class="mat-rows">
+            <div><dt>يناسب</dt><dd id="matFit">برجولات الجلسات، مظلات المداخل، تغطية الأحواش المضيئة</dd></div>
+            <div><dt>انتبه</dt><dd id="matNote">الشفافية تعني حرارة أكثر من القماش المعتم، فاسأل عن اللون والسماكة في المعاينة</dd></div>
+            <div><dt>يُستخدم في</dt><dd id="matUse">برجولات · مظلات · سواتر</dd></div>
+          </dl>
+          <a class="btn btn-wa" id="matWa" href="https://wa.me/966500000000" target="_blank" rel="noopener">اسأل عن اللكسان عبر واتساب</a>
         </div>
       </div>
     </div>
-  </section>
+    <div class="decision reveal">
+      <p class="label">قبل أن تختار</p>
+      <h3>أربعة أسئلة تختصر عليك التردد</h3>
+      <ol class="decision-grid">
+        <li><span>١</span><div><strong>ما الذي يزعجك فعلاً؟</strong><p>شمس على السيارة، أم حوش مكشوف، أم جلسة لا تُستخدم إلا بعد المغرب؟ المشكلة تحدد الخامة.</p></div></li>
+        <li><span>٢</span><div><strong>ضوء أم ظل كامل؟</strong><p>اللكسان يدخل الضوء، والقماش والشرائح يعطيان ظلاً وتهوية. لا توجد خامة تفعل كل شيء.</p></div></li>
+        <li><span>٣</span><div><strong>خصوصية أم تهوية؟</strong><p>الساتر المغلق يحجب الرؤية كاملة، والشرائح تترك الهواء يمر. اختر حسب موقع الحوش والجيران.</p></div></li>
+        <li><span>٤</span><div><strong>ما المكتوب في العرض؟</strong><p>اسأل أي مقاول: هل الخامة وسماكتها وبنود العمل مكتوبة قبل التنفيذ؟ عندنا نعم.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
-  <!-- MATERIAL STRIP -->
-  <section class="materials">
-    <div class="container">
-      <div class="materials-head reveal">
-        <p class="label">خامات نعمل بها</p>
-        <h2>الخامة تُكتب في عرض السعر، لا تُترك للتخمين</h2>
-      </div>
-      <div class="materials-grid">
-        <figure class="material reveal"><img src="/images/material-pergola.webp" width="600" height="450" loading="lazy" alt="شرائح تظليل برجولة حديد في الرياض"><figcaption><strong>شرائح تظليل</strong><span>برجولات ومظلات جلسات</span></figcaption></figure>
-        <figure class="material reveal"><img src="/images/material-tiles.webp" width="600" height="450" loading="lazy" alt="قرميد فخاري لأسطح الفلل في الرياض"><figcaption><strong>قرميد فخاري</strong><span>أسطح فلل وملاحق</span></figcaption></figure>
-        <figure class="material reveal"><img src="/images/material-slats.webp" width="600" height="450" loading="lazy" alt="سواتر شرائح للخصوصية في الرياض"><figcaption><strong>شرائح سواتر</strong><span>خصوصية مع تهوية</span></figcaption></figure>
-        <figure class="material reveal"><img src="/images/material-steel-mesh.webp" width="600" height="450" loading="lazy" alt="شبك مجلفن لشبوك المزارع في الرياض"><figcaption><strong>شبك مجلفن</strong><span>شبوك مزارع وأراضي</span></figcaption></figure>
+<!-- ============ QUOTE BUILDER ============ -->
+<section class="section quote-sec reg" id="quote" data-index="٠٤" data-name="جهّز طلبك">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="big-num" aria-hidden="true">٠٤</span>
+      <div>
+        <p class="label">جهّز طلبك في ثلاث خطوات</p>
+        <h2>اختر، وسنجهّز لك رسالة واتساب</h2>
+        <p class="section-lead">بدون نماذج طويلة وبدون سعر وهمي قبل المعاينة. ثلاث اختيارات وتفتح واتساب برسالة جاهزة، تضيف عليها صورة المكان والمقاس التقريبي.</p>
       </div>
     </div>
-  </section>
+    <div class="builder reveal">
+      <div class="builder-steps">
+        <fieldset class="b-step">
+          <legend><span>١</span> ما الخدمة؟</legend>
+          <div class="b-chips" data-group="service">
+            <button class="b-chip is-on" data-val="مظلات">مظلات</button>
+            <button class="b-chip" data-val="سواتر">سواتر</button>
+            <button class="b-chip" data-val="برجولات">برجولات</button>
+            <button class="b-chip" data-val="قرميد">قرميد</button>
+            <button class="b-chip" data-val="ترميم">ترميم</button>
+            <button class="b-chip" data-val="هناجر">هناجر</button>
+            <button class="b-chip" data-val="مستودعات">مستودعات</button>
+            <button class="b-chip" data-val="شبوك">شبوك</button>
+          </div>
+        </fieldset>
+        <fieldset class="b-step">
+          <legend><span>٢</span> أين الموقع؟</legend>
+          <div class="b-chips" data-group="place">
+            <button class="b-chip is-on" data-val="الرياض — حي الملقا">الملقا</button>
+            <button class="b-chip" data-val="الرياض — حي النرجس">النرجس</button>
+            <button class="b-chip" data-val="الرياض — حي الياسمين">الياسمين</button>
+            <button class="b-chip" data-val="الرياض — حي حطين">حطين</button>
+            <button class="b-chip" data-val="الرياض — حي القيروان">القيروان</button>
+            <button class="b-chip" data-val="الرياض — حي آخر">حي آخر في الرياض</button>
+            <button class="b-chip" data-val="خارج الرياض">خارج الرياض</button>
+          </div>
+        </fieldset>
+        <fieldset class="b-step">
+          <legend><span>٣</span> كيف نبدأ؟</legend>
+          <div class="b-chips" data-group="start">
+            <button class="b-chip is-on" data-val="سأرسل صورة المكان والمقاسات التقريبية">أرسل صورة ومقاسات</button>
+            <button class="b-chip" data-val="أرغب في ترتيب معاينة للموقع">رتّبوا لي معاينة</button>
+          </div>
+          <div class="b-chips b-time" data-group="time">
+            <button class="b-chip is-on" data-val="صباحاً">صباحاً</button>
+            <button class="b-chip" data-val="مساءً">مساءً</button>
+          </div>
+        </fieldset>
+      </div>
+      <div class="builder-out">
+        <p class="label">رسالتك الجاهزة</p>
+        <p class="builder-msg" id="builderMsg">السلام عليكم، أرغب في عرض سعر لخدمة مظلات. الموقع: الرياض — حي الملقا. سأرسل صورة المكان والمقاسات التقريبية. الوقت المناسب للتواصل: صباحاً.</p>
+        <a class="btn btn-wa btn-lg" id="builderWa" href="https://wa.me/966500000000" target="_blank" rel="noopener">أرسلها عبر واتساب ←</a>
+        <p class="builder-note">السعر النهائي بعد المعاينة والمقاسات، ويصلك مكتوباً بالبنود والخامات.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <!-- DARK INDUSTRIAL -->
-  <section class="industrial">
-    <img class="industrial-img" src="/images/industrial-hall.webp" width="1600" height="900" loading="lazy" alt="هنجر ومستودع بهيكل حديدي في الرياض">
-    <div class="industrial-scrim" aria-hidden="true"></div>
-    <div class="container industrial-in">
-      <div class="industrial-text reveal">
-        <p class="label label-light">٠٣ / للمشاريع والمنشآت</p>
+<!-- ============ INDUSTRIAL BLUEPRINT BAND ============ -->
+<section class="industrial reg" id="industrial" data-index="٠٥" data-name="الهناجر والمستودعات">
+  <div class="container">
+    <div class="section-head section-head-dark reveal">
+      <span class="big-num" aria-hidden="true">٠٥</span>
+      <div>
+        <p class="label label-light">القطاع التجاري والصناعي</p>
         <h2>هناجر ومستودعات بمواصفة مكتوبة</h2>
-        <p>للمزارع والورش والشركات: هيكل حديدي وتغطية شينكو أو ساندوتش بانل معزول، وتُحدد المواصفة حسب الاستخدام، من ارتفاع الهنجر ونوع التغطية حتى الأبواب والتهوية. عرض السعر يصلك بالبنود، فتعرف ما يشمله السعر وما لا يشمله قبل أن توقّع.</p>
-        <div class="chips chips-dark">
-          <span class="chip">هياكل حديدية</span>
-          <span class="chip">ساندوتش بانل معزول</span>
-          <span class="chip">شبوك مزارع وأراضي</span>
-        </div>
-        <div class="btn-pair">
-          <a class="btn btn-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D9%87%D9%86%D8%A7%D8%AC%D8%B1%20%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%88%D8%AF%D8%B9%D8%A7%D8%AA%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6.%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>واتساب</a>
-          <a class="btn btn-outline" href="tel:+966500000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>اتصل الآن</a>
-        </div>
+        <p class="section-lead">للمزارع والورش والشركات: هيكل حديدي وتغطية شينكو أو ساندوتش بانل معزول، وتُحدد المواصفة حسب الاستخدام. عرض السعر يصلك بالبنود، فتعرف ما يشمله السعر وما لا يشمله قبل أن توقّع.</p>
       </div>
-      <ol class="mini-steps reveal">
+    </div>
+    <div class="blueprint reveal">
+      <svg class="hangar-svg" id="hangarSvg" viewBox="0 0 720 300" fill="none" aria-hidden="true">
+        <g stroke="#C29A5B" stroke-width="1.6">
+          <path class="draw" d="M60 260 L60 130 L360 50 L660 130 L660 260"/>
+          <path class="draw" d="M60 130 L660 130"/>
+          <path class="draw" d="M150 260 L150 106 M270 260 L270 74 M450 260 L450 74 M570 260 L570 106"/>
+          <path class="draw" d="M60 195 L660 195"/>
+          <path class="draw" d="M300 260 L300 170 L420 170 L420 260"/>
+          <path class="draw" d="M300 200 L420 200 M300 230 L420 230"/>
+          <path class="draw" d="M30 260 L690 260"/>
+        </g>
+        <g stroke="rgba(251,249,245,.45)" stroke-width="1">
+          <path class="draw" d="M60 282 L660 282 M60 276 L60 288 M660 276 L660 288 M360 276 L360 288"/>
+          <path class="draw" d="M36 130 L36 260 M30 130 L42 130 M30 260 L42 260"/>
+        </g>
+        <g fill="rgba(251,249,245,.65)" font-size="13" font-family="IBM Plex Sans Arabic">
+          <text x="330" y="298">العرض حسب المقاس</text>
+          <text x="8" y="200" transform="rotate(-90 14 200)">الارتفاع</text>
+          <text x="322" y="162">بوابة</text>
+        </g>
+      </svg>
+      <ol class="mini-steps">
         <li><span>١</span><div><strong>معاينة الموقع والمقاسات</strong><p>نقيس الأرض ونحدد الارتفاع والمداخل.</p></div></li>
         <li><span>٢</span><div><strong>مواصفة وعرض سعر بالبنود</strong><p>الهيكل والتغطية والأبواب مكتوبة بنداً بنداً.</p></div></li>
         <li><span>٣</span><div><strong>تصنيع وتركيب وتسليم</strong><p>نركّب الهيكل والتغطية ونسلم الموقع جاهزاً.</p></div></li>
       </ol>
     </div>
-  </section>
-
-  <!-- WHY + PROCESS -->
-  <section class="section why-process">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="big-num" aria-hidden="true">٠٤</span>
-        <div>
-          <p class="label">لماذا شبكة التميز</p>
-          <h2>ما نلتزم به في كل مشروع</h2>
+    <div class="rows rows-dark">
+      <article class="row reveal">
+        <span class="row-num" aria-hidden="true">٠٦</span>
+        <div class="row-body">
+          <h3>هناجر</h3>
+          <p>هياكل حديدية وتغطية للمزارع والورش والمشاريع، من الهيكل حتى التسليم.</p>
+          <span class="row-tags">شينكو · ساندوتش بانل · حديد · مزارع</span>
+          <div class="row-actions">
+            <a class="text-link" href="/hanajer-riyadh/">تركيب هناجر في الرياض <span class="arr" aria-hidden="true">←</span></a>
+            <a class="row-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D9%87%D9%86%D8%A7%D8%AC%D8%B1%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6.%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9." target="_blank" rel="noopener">اطلب عبر واتساب</a>
+          </div>
         </div>
-      </div>
-      <div class="why-grid">
-        <div class="why-item reveal"><span class="why-num">٠١</span><h3>مقاول واحد لثماني خدمات</h3><p>المظلة والساتر والبرجولة والقرميد والهنجر من جهة واحدة، بدل تنسيق عدة ورش ومواعيد متضاربة.</p></div>
-        <div class="why-item reveal"><span class="why-num">٠٢</span><h3>عرض سعر مكتوب قبل التنفيذ</h3><p>الخامات والبنود مكتوبة في العرض قبل أن نبدأ، فلا مفاجآت في السعر أثناء العمل.</p></div>
-        <div class="why-item reveal"><span class="why-num">٠٣</span><h3>نبدأ بالمقاسات لا بالتخمين</h3><p>كل مشروع يبدأ بمعاينة وأخذ مقاسات على الطبيعة، لأن السعر الدقيق يعتمد على المساحة وحالة الموقع.</p></div>
-        <div class="why-item reveal"><span class="why-num">٠٤</span><h3>الرياض وجميع مناطق المملكة</h3><p>نخدم أحياء الرياض كلها، وننفذ المشاريع في جميع مناطق المملكة بعد ترتيب المعاينة عبر واتساب.</p></div>
-      </div>
-      <div class="process-wrap reveal">
-        <p class="label">٠٥ / طريقة العمل</p>
+        <a class="row-media curtain" href="/hanajer-riyadh/" aria-label="تركيب هناجر في الرياض"><img src="/images/hanajer-hall.webp" width="800" height="600" loading="lazy" alt="هنجر بهيكل حديدي واسع في الرياض"><span class="row-slats" aria-hidden="true"></span></a>
+      </article>
+      <article class="row reveal">
+        <span class="row-num" aria-hidden="true">٠٧</span>
+        <div class="row-body">
+          <h3>مستودعات</h3>
+          <p>مستودعات تخزين للشركات بهياكل حديدية معزولة، تُحدد مواصفتها حسب بضاعتك.</p>
+          <span class="row-tags">تخزين · شركات · هياكل معزولة</span>
+          <div class="row-actions">
+            <a class="text-link" href="/mustawdaat-riyadh/">بناء مستودعات في الرياض <span class="arr" aria-hidden="true">←</span></a>
+            <a class="row-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D9%85%D8%B3%D8%AA%D9%88%D8%AF%D8%B9%D8%A7%D8%AA%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6.%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9." target="_blank" rel="noopener">اطلب عبر واتساب</a>
+          </div>
+        </div>
+        <a class="row-media curtain" href="/mustawdaat-riyadh/" aria-label="بناء مستودعات في الرياض"><img src="/images/mustawdaat-racking.webp" width="800" height="600" loading="lazy" alt="مستودع تخزين بأرفف حديدية في الرياض"><span class="row-slats" aria-hidden="true"></span></a>
+      </article>
+      <article class="row reveal">
+        <span class="row-num" aria-hidden="true">٠٨</span>
+        <div class="row-body">
+          <h3>شبوك</h3>
+          <p>تسوير المزارع والأراضي والملاعب بشبك مجلفن مع الأعمدة والبوابات.</p>
+          <span class="row-tags">مزارع · أمنية · ملاعب · بوابات</span>
+          <div class="row-actions">
+            <a class="text-link" href="/shubook-riyadh/">تركيب شبوك في الرياض <span class="arr" aria-hidden="true">←</span></a>
+            <a class="row-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B4%D8%A8%D9%88%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6.%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9." target="_blank" rel="noopener">اطلب عبر واتساب</a>
+          </div>
+        </div>
+        <a class="row-media curtain" href="/shubook-riyadh/" aria-label="تركيب شبوك في الرياض"><img src="/images/shubook-fence.webp" width="800" height="600" loading="lazy" alt="شبوك مجلفنة لتسوير الأراضي والمزارع في الرياض"><span class="row-slats" aria-hidden="true"></span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section reg" id="process" data-index="٠٦" data-name="طريقة العمل">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="big-num" aria-hidden="true">٠٦</span>
+      <div>
+        <p class="label">طريقة العمل</p>
         <h2>من أول رسالة إلى التسليم</h2>
-        <ol class="process">
-          <li><span class="step-num">١</span><h3>معاينة ومقاسات</h3><p>نزور الموقع ونأخذ المقاسات ونفهم احتياجك.</p></li>
-          <li><span class="step-num">٢</span><h3>عرض سعر مكتوب</h3><p>يصلك عرض بالبنود والخامات عبر واتساب.</p></li>
-          <li><span class="step-num">٣</span><h3>اعتماد الخامات</h3><p>تختار الخامة والتصميم ونعتمدها معاً.</p></li>
-          <li><span class="step-num">٤</span><h3>تصنيع وتركيب</h3><p>نفصّل حسب المقاس ونركّب في موقعك.</p></li>
-          <li><span class="step-num">٥</span><h3>تسليم ومراجعة</h3><p>نسلّم العمل ونراجعه معك قبل الإغلاق.</p></li>
-        </ol>
+        <p class="section-lead">مقاول واحد لثماني خدمات، وعرض سعر مكتوب قبل التنفيذ، ونبدأ بالمقاسات لا بالتخمين.</p>
       </div>
     </div>
-  </section>
+    <div class="rail reveal" id="processRail">
+      <div class="rail-line"><span class="rail-fill" id="railFill"></span></div>
+      <ol class="rail-steps">
+        <li><span class="node"></span><span class="step-num">٠١</span><h3>معاينة ومقاسات</h3><p>نزور الموقع ونأخذ المقاسات ونفهم احتياجك.</p></li>
+        <li><span class="node"></span><span class="step-num">٠٢</span><h3>عرض سعر مكتوب</h3><p>يصلك عرض بالبنود والخامات عبر واتساب.</p></li>
+        <li><span class="node"></span><span class="step-num">٠٣</span><h3>اعتماد الخامات</h3><p>تختار الخامة والتصميم ونعتمدها معاً.</p></li>
+        <li><span class="node"></span><span class="step-num">٠٤</span><h3>تصنيع وتركيب</h3><p>نفصّل حسب المقاس ونركّب في موقعك.</p></li>
+        <li><span class="node"></span><span class="step-num">٠٥</span><h3>تسليم ومراجعة</h3><p>نسلّم العمل ونراجعه معك قبل الإغلاق.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
-  <!-- GALLERY masonry -->
-  <section class="section gallery-sec">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="big-num" aria-hidden="true">٠٦</span>
-        <div>
-          <p class="label">معرض الأعمال</p>
-          <h2>نماذج من فئات أعمالنا</h2>
-        </div>
+<!-- ============ GALLERY ============ -->
+<section class="section band-sand reg" id="gallery" data-index="٠٧" data-name="المعرض">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="big-num" aria-hidden="true">٠٧</span>
+      <div>
+        <p class="label">معرض الأعمال</p>
+        <h2>نماذج من فئات أعمالنا</h2>
       </div>
-      <div class="masonry">
-        <figure class="reveal"><img src="/images/gallery-pool-pergola.webp" width="1000" height="700" loading="lazy" alt="برجولة مظللة بجانب مسبح فيلا في الرياض"><figcaption>برجولات مسابح وجلسات</figcaption></figure>
-        <figure class="reveal"><img src="/images/gallery-tiles.webp" width="700" height="900" loading="lazy" alt="قرميد أحمر لأسطح الفلل في الرياض"><figcaption>قرميد أسطح</figcaption></figure>
-        <figure class="reveal"><img src="/images/gallery-dubai-pool.webp" width="1000" height="650" loading="lazy" alt="مظلات وجلسات خارجية لفلل حديثة"><figcaption>جلسات خارجية</figcaption></figure>
-        <figure class="reveal"><img src="/images/gallery-sawatir-fence.webp" width="700" height="900" loading="lazy" alt="سواتر معدنية للخصوصية في الرياض"><figcaption>سواتر أحواش</figcaption></figure>
-        <figure class="reveal"><img src="/images/gallery-warehouse-door.webp" width="900" height="650" loading="lazy" alt="مستودع بأبواب رول وهيكل حديدي في الرياض"><figcaption>هناجر ومستودعات</figcaption></figure>
-        <figure class="reveal"><img src="/images/gallery-villa-twilight.webp" width="800" height="1000" loading="lazy" alt="فيلا حديثة بإضاءة مسائية في الرياض"><figcaption>فلل حديثة</figcaption></figure>
-      </div>
-      <p class="gallery-link"><a class="text-link" href="/gallery/">شاهد معرض أعمالنا ←</a></p>
     </div>
-  </section>
+    <div class="g-filters reveal" role="tablist" aria-label="تصنيفات المعرض">
+      <button class="g-chip is-on" data-filter="all">الكل</button>
+      <button class="g-chip" data-filter="mazallat">مظلات</button>
+      <button class="g-chip" data-filter="barjolat">برجولات</button>
+      <button class="g-chip" data-filter="sawatir">سواتر</button>
+      <button class="g-chip" data-filter="qarmid">قرميد</button>
+      <button class="g-chip" data-filter="hanajer">هناجر</button>
+    </div>
+  </div>
+  <div class="g-strip" id="gStrip">
+    <figure class="g-item g-wide" data-cat="barjolat"><img src="/images/gallery-pool-pergola.webp" width="1000" height="700" loading="lazy" alt="برجولة مظللة بجانب مسبح فيلا في الرياض"><figcaption>برجولات مسابح وجلسات</figcaption></figure>
+    <figure class="g-item g-tall" data-cat="qarmid"><img src="/images/gallery-tiles.webp" width="700" height="900" loading="lazy" alt="قرميد أحمر لأسطح الفلل في الرياض"><figcaption>قرميد أسطح</figcaption></figure>
+    <figure class="g-item" data-cat="mazallat"><img src="/images/mazallat-car.webp" width="800" height="600" loading="lazy" alt="مظلة سيارات في الرياض"><figcaption>مظلات سيارات</figcaption></figure>
+    <figure class="g-item g-tall" data-cat="sawatir"><img src="/images/gallery-sawatir-fence.webp" width="700" height="900" loading="lazy" alt="سواتر معدنية للخصوصية في الرياض"><figcaption>سواتر أحواش</figcaption></figure>
+    <figure class="g-item g-wide" data-cat="hanajer"><img src="/images/gallery-warehouse-door.webp" width="900" height="650" loading="lazy" alt="مستودع بأبواب رول وهيكل حديدي في الرياض"><figcaption>هناجر ومستودعات</figcaption></figure>
+    <figure class="g-item" data-cat="barjolat"><img src="/images/featured-pergola-seating.webp" width="1200" height="900" loading="lazy" alt="برجولة جلسات خارجية مظللة في الرياض"><figcaption>برجولات جلسات</figcaption></figure>
+    <figure class="g-item g-wide" data-cat="mazallat"><img src="/images/gallery-dubai-pool.webp" width="1000" height="650" loading="lazy" alt="مظلات وجلسات خارجية لفلل حديثة"><figcaption>جلسات خارجية</figcaption></figure>
+    <figure class="g-item" data-cat="hanajer"><img src="/images/hanajer-hall.webp" width="800" height="600" loading="lazy" alt="هنجر بهيكل حديدي واسع في الرياض"><figcaption>هياكل هناجر</figcaption></figure>
+    <figure class="g-item g-tall" data-cat="mazallat"><img src="/images/gallery-villa-twilight.webp" width="800" height="1000" loading="lazy" alt="فيلا حديثة بإضاءة مسائية في الرياض"><figcaption>فلل حديثة</figcaption></figure>
+  </div>
+  <div class="container">
+    <div class="g-progress"><span id="gBar"></span></div>
+    <p class="gallery-link"><a class="text-link" href="/gallery/">شاهد معرض أعمالنا <span class="arr" aria-hidden="true">←</span></a></p>
+  </div>
+</section>
 
-  <!-- AREAS + FAQ -->
-  <section class="section band-sand">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="big-num" aria-hidden="true">٠٧</span>
-        <div>
-          <p class="label">مناطق الخدمة</p>
-          <h2>نخدم الرياض بأحيائها، والمملكة بمناطقها</h2>
-        </div>
-      </div>
-      <div class="areas-grid">
-        <div class="area reveal"><h3>شمال الرياض</h3><p>النرجس، الياسمين، الملقا، العقيق، حطين، القيروان، العارض</p></div>
-        <div class="area reveal"><h3>شرق الرياض</h3><p>النسيم، الروابي، النهضة، قرطبة، الروضة، اليرموك</p></div>
-        <div class="area reveal"><h3>غرب الرياض</h3><p>ظهرة لبن، السويدي، العريجاء، الشفا، لبن، نمار</p></div>
-        <div class="area reveal"><h3>وسط وجنوب الرياض</h3><p>الملز، البطحاء، العزيزية، الشفا، بدر، الحزم</p></div>
-      </div>
-      <p class="areas-note">وللمشاريع خارج الرياض في جميع مناطق المملكة، تواصل معنا أولاً عبر واتساب لترتيب المعاينة والمقاسات. <a class="text-link" href="/service-areas/">مناطق خدمة المظلات والسواتر ←</a></p>
-      <div class="faq-wrap">
-        <p class="label">٠٨ / الأسئلة الشائعة</p>
-        <h2>أسئلة تتكرر قبل التنفيذ</h2>
-        <div class="faq">
-          <details open><summary>هل تخدمون جميع أحياء الرياض؟</summary><p>نعم، نخدم الرياض بجميع أحيائها في الشمال والشرق والغرب والوسط والجنوب، وننفذ المشاريع في جميع مناطق المملكة. للمشاريع خارج الرياض تواصل معنا أولاً عبر واتساب لترتيب المعاينة.</p></details>
-          <details><summary>كيف أحصل على عرض سعر؟</summary><p>أرسل عبر واتساب صورة المكان والمقاسات التقريبية والحي، ثم نرتب معاينة وأخذ مقاسات دقيقة، وبعدها يصلك عرض سعر مكتوب بالبنود والخامات قبل بدء التنفيذ.</p></details>
-          <details><summary>هل تأتون للمعاينة وأخذ المقاسات؟</summary><p>نعم، كل مشروع يبدأ بمعاينة الموقع وأخذ المقاسات على الطبيعة، لأن السعر الدقيق يعتمد على المساحة والخامة وحالة الموقع، ولا نعطي سعراً نهائياً قبل المعاينة.</p></details>
-          <details><summary>ما الخامات المتوفرة للمظلات والسواتر؟</summary><p>للمظلات: قماش PVC وبولي إيثيلين وشينكو ولكسان وكابولي. وللسواتر: حديد وخشبية وقماش ولكسان. نساعدك في اختيار الخامة المناسبة لحرارة الرياض والغبار وحسب ميزانيتك، وتُكتب الخامة المختارة في عرض السعر.</p></details>
-          <details><summary>كم تستغرق مدة التنفيذ؟</summary><p>تختلف المدة حسب نوع الخدمة والمساحة والخامة وحالة الموقع. بعد المعاينة واعتماد عرض السعر نحدد لك مدة التنفيذ المتوقعة قبل أن نبدأ العمل.</p></details>
-          <details><summary>كيف أبدأ الطلب عبر واتساب؟</summary><p>اضغط زر واتساب في هذه الصفحة وأرسل ثلاث معلومات: نوع الخدمة، صورة المكان، والمقاس التقريبي مع اسم الحي. نرد عليك ونرتب الخطوة التالية.</p></details>
-        </div>
+<!-- ============ AREAS + FAQ ============ -->
+<section class="section reg" id="faq" data-index="٠٨" data-name="الأسئلة الشائعة">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="big-num" aria-hidden="true">٠٨</span>
+      <div>
+        <p class="label">مناطق الخدمة والأسئلة</p>
+        <h2>نخدم الرياض بأحيائها، والمملكة بمناطقها</h2>
       </div>
     </div>
-  </section>
+    <div class="areas-grid reveal">
+      <div class="area"><h3>شمال الرياض</h3><p>النرجس، الياسمين، الملقا، العقيق، حطين، القيروان، العارض</p></div>
+      <div class="area"><h3>شرق الرياض</h3><p>النسيم، الروابي، النهضة، قرطبة، الروضة، اليرموك</p></div>
+      <div class="area"><h3>غرب الرياض</h3><p>ظهرة لبن، السويدي، العريجاء، لبن، نمار</p></div>
+      <div class="area"><h3>وسط وجنوب الرياض</h3><p>الملز، البطحاء، العزيزية، الشفا، بدر، الحزم</p></div>
+    </div>
+    <p class="areas-note">وللمشاريع خارج الرياض في جميع مناطق المملكة، تواصل معنا أولاً عبر واتساب لترتيب المعاينة والمقاسات. <a class="text-link" href="/service-areas/">مناطق خدمة المظلات والسواتر <span class="arr" aria-hidden="true">←</span></a></p>
+    <div class="faq-wrap reveal">
+      <h3 class="faq-title">أسئلة تتكرر قبل التنفيذ</h3>
+      <div class="faq">
+        <details open><summary>هل تخدمون جميع أحياء الرياض؟</summary><p>نعم، نخدم الرياض بجميع أحيائها في الشمال والشرق والغرب والوسط والجنوب، وننفذ المشاريع في جميع مناطق المملكة. للمشاريع خارج الرياض تواصل معنا أولاً عبر واتساب لترتيب المعاينة.</p></details>
+        <details><summary>كيف أحصل على عرض سعر؟</summary><p>أرسل عبر واتساب صورة المكان والمقاسات التقريبية والحي، ثم نرتب معاينة وأخذ مقاسات دقيقة، وبعدها يصلك عرض سعر مكتوب بالبنود والخامات قبل بدء التنفيذ.</p></details>
+        <details><summary>هل تأتون للمعاينة وأخذ المقاسات؟</summary><p>نعم، كل مشروع يبدأ بمعاينة الموقع وأخذ المقاسات على الطبيعة، لأن السعر الدقيق يعتمد على المساحة والخامة وحالة الموقع، ولا نعطي سعراً نهائياً قبل المعاينة.</p></details>
+        <details><summary>ما الخامات المتوفرة للمظلات والسواتر؟</summary><p>للمظلات: قماش PVC وبولي إيثيلين وشينكو ولكسان وكابولي. وللسواتر: حديد وخشبية وقماش ولكسان. نساعدك في اختيار الخامة المناسبة لحرارة الرياض والغبار وحسب ميزانيتك، وتُكتب الخامة المختارة في عرض السعر.</p></details>
+        <details><summary>كم تستغرق مدة التنفيذ؟</summary><p>تختلف المدة حسب نوع الخدمة والمساحة والخامة وحالة الموقع. بعد المعاينة واعتماد عرض السعر نحدد لك مدة التنفيذ المتوقعة قبل أن نبدأ العمل.</p></details>
+        <details><summary>كيف أبدأ الطلب عبر واتساب؟</summary><p>اضغط زر واتساب في هذه الصفحة وأرسل ثلاث معلومات: نوع الخدمة، صورة المكان، والمقاس التقريبي مع اسم الحي. نرد عليك ونرتب الخطوة التالية.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <!-- FINAL CTA -->
-  <section class="final-cta">
-    <img class="final-img" src="/images/gallery-villa-twilight.webp" width="800" height="1000" loading="lazy" alt="" aria-hidden="true">
-    <div class="final-scrim" aria-hidden="true"></div>
-    <div class="container final-in reveal">
-      <p class="eyebrow">ابدأ اليوم</p>
-      <h2>أرسل صور موقعك والمقاسات التقريبية</h2>
-      <p>صورة المكان والمقاس التقريبي واسم الحي، ونرد عليك بترتيب المعاينة وعرض سعر مكتوب.</p>
-      <div class="btn-pair btn-pair-center">
-          <a class="btn btn-wa" href="https://wa.me/966500000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>أرسل على واتساب</a>
-          <a class="btn btn-outline" href="tel:+966500000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>اتصل الآن</a>
-        </div>
-      <a class="final-phone" href="tel:+966500000000" dir="ltr">+966 50 000 0000</a>
+<!-- ============ FINAL CTA ============ -->
+<section class="final-cta">
+  <img class="final-img" src="/images/gallery-villa-twilight.webp" width="800" height="1000" loading="lazy" alt="" aria-hidden="true">
+  <div class="final-scrim" aria-hidden="true"></div>
+  <div class="final-slats" aria-hidden="true"></div>
+  <div class="container final-in reveal">
+    <p class="eyebrow"><span class="eyebrow-rule"></span>ابدأ اليوم</p>
+    <h2>أرسل صور موقعك والمقاسات التقريبية</h2>
+    <p>صورة المكان والمقاس التقريبي واسم الحي، ونرد عليك بترتيب المعاينة وعرض سعر مكتوب.</p>
+    <div class="btn-pair">
+      <a class="btn btn-wa btn-lg" href="https://wa.me/966500000000" target="_blank" rel="noopener">أرسل على واتساب</a>
+      <a class="btn btn-ghost btn-lg" href="tel:+966500000000">اتصل الآن</a>
     </div>
-  </section>
+    <button class="copy-phone" id="copyPhone" type="button" dir="ltr">+966 50 000 0000 <span class="copy-hint">نسخ الرقم</span></button>
+  </div>
+</section>
 </main>
 
 <footer class="footer">
@@ -407,6 +539,7 @@
         <span class="logo-text"><small>مؤسسة</small><strong>شبكة التميز</strong></span>
       </a>
       <p>مظلات وسواتر وبرجولات وهناجر ومستودعات وقرميد وشبوك وترميم، في الرياض وجميع مناطق المملكة.</p>
+      <p class="coords" dir="ltr">24.7136° N — 46.6753° E · RIYADH</p>
     </div>
     <nav class="footer-col" aria-label="خدماتنا">
       <h3>خدماتنا</h3>
@@ -433,7 +566,7 @@
       <p>الرياض وجميع مناطق المملكة</p>
     </div>
   </div>
-  <div class="container footer-bottom"><span>© مؤسسة شبكة التميز — tamayuzmazallat.com</span></div>
+  <div class="container footer-bottom"><span>© مؤسسة شبكة التميز — tamayuzmazallat.com</span><span class="coords" dir="ltr">شبكة الظل · ٠١—٠٨</span></div>
 </footer>
 
 <div class="sticky-bar">
