@@ -46,7 +46,7 @@
     { "@type": "Question", "name": "هل تخدمون جميع أحياء الرياض؟", "acceptedAnswer": { "@type": "Answer", "text": "نعم، نخدم الرياض بجميع أحيائها في الشمال والشرق والغرب والوسط والجنوب، وننفذ المشاريع في جميع مناطق المملكة. للمشاريع خارج الرياض تواصل معنا أولاً عبر واتساب لترتيب المعاينة." } },
     { "@type": "Question", "name": "كيف أحصل على عرض سعر؟", "acceptedAnswer": { "@type": "Answer", "text": "أرسل عبر واتساب صورة المكان والمقاسات التقريبية والحي، ثم نرتب معاينة وأخذ مقاسات دقيقة، وبعدها يصلك عرض سعر مكتوب بالبنود والخامات قبل بدء التنفيذ." } },
     { "@type": "Question", "name": "كيف يُحسب السعر؟ وهل السعر بالمتر؟", "acceptedAnswer": { "@type": "Answer", "text": "يعتمد السعر على المساحة والخامة ونوع الهيكل وحالة الموقع وسهولة الوصول إليه، لذلك لا نعطي رقماً نهائياً بالمتر قبل المعاينة. بعد أخذ المقاسات يصلك عرض سعر مكتوب بالبنود والخامات، فتقارن وتعتمد قبل بدء التنفيذ." } },
-    { "@type": "Question", "name": "ما الخامات المتوفرة للمظلات والسواتر؟", "acceptedAnswer": { "@type": "Answer", "text": "للمظلات: قماش PVC وبولي إيثيلين وشينكو ولكسان وكابولي. وللسواتر: حديد وخشبية وقماش ولكسان. نساعدك في اختيار الخامة المناسبة لحرارة الرياض والغبار وحسب ميزانيتك، وتُكتب الخامة المختارة في عرض السعر." } },
+    { "@type": "Question", "name": "كيف أختار خامة المظلة أو الساتر؟", "acceptedAnswer": { "@type": "Answer", "text": "يعتمد الاختيار على الظل والضوء والمطر والتهوية: قماش PVC لظل كثيف يصد المطر، وHDPE لظل مرشح مع مرور الهواء، ولكسان لضوء طبيعي مع حماية من المطر، وشرائح ألمنيوم أو معدن للخصوصية والتهوية بأقل صيانة. الخامة النهائية تُكتب في عرض السعر." } },
     { "@type": "Question", "name": "كم تستغرق مدة التنفيذ؟", "acceptedAnswer": { "@type": "Answer", "text": "تختلف المدة حسب نوع الخدمة والمساحة والخامة وحالة الموقع. بعد المعاينة واعتماد عرض السعر نحدد لك مدة التنفيذ المتوقعة قبل أن نبدأ العمل." } },
     { "@type": "Question", "name": "كيف أبدأ الطلب عبر واتساب؟", "acceptedAnswer": { "@type": "Answer", "text": "اضغط زر واتساب في هذه الصفحة وأرسل ثلاث معلومات: نوع الخدمة، صورة المكان، والمقاس التقريبي مع اسم الحي. نرد عليك ونرتب الخطوة التالية." } }
   ]
@@ -57,9 +57,10 @@
 <!-- PLACEHOLDER NUMBER: client phone not confirmed yet. Replace 966500000000 everywhere before launch. -->
 <!-- PLACEHOLDER PHOTOS: licensed stock stopgaps until client sends real work photos. Swap files in /images keeping filenames. Never caption as client projects. -->
 
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 <header class="header">
   <div class="wrap header-in">
-    <a class="logo" href="/">مؤسسة شبكة التميز<small>الرياض · جميع مناطق المملكة</small></a>
+    <a class="logo" href="/" aria-label="مؤسسة شبكة التميز — الصفحة الرئيسية">مؤسسة شبكة التميز<small>الرياض · جميع مناطق المملكة</small></a>
     <nav class="nav" aria-label="التنقل الرئيسي">
       <div class="nav-drop">
         <button type="button" aria-haspopup="true">خدماتنا</button>
@@ -71,7 +72,7 @@
               <a href="/sawatir-riyadh/"><img src="/images/sawatir-slats.webp" width="800" height="600" alt="" loading="lazy"><span><b>سواتر</b><small>خصوصية للأسطح والأحواش</small></span></a>
               <a href="/barjolat-riyadh/"><img src="/images/barjolat-shadows.webp" width="800" height="600" alt="" loading="lazy"><span><b>برجولات</b><small>جلسات وحدائق</small></span></a>
               <a href="/qarmid-riyadh/"><img src="/images/qarmid-roof.webp" width="800" height="600" alt="" loading="lazy"><span><b>قرميد</b><small>أسطح ومظلات ومداخل</small></span></a>
-              <a href="/tarmim-riyadh/"><img src="/images/tarmim-interior.webp" width="800" height="600" alt="" loading="lazy"><span><b>ترميم</b><small>ترميم وتشطيب بعد المعاينة</small></span></a>
+              <a href="/tarmim-riyadh/"><img src="/images/tarmim-interior.webp" width="800" height="600" alt="" loading="lazy"><span><b>ترميم</b><small>إصلاح وتشطيب قائم</small></span></a>
             </div>
             <div>
               <h4>القطاع التجاري والصناعي</h4>
@@ -111,7 +112,7 @@
 </div>
 
 <div class="page">
-<main>
+<main id="main" tabindex="-1">
   <!-- HERO -->
   <section class="hero">
     <div class="hero-slides" aria-hidden="true">
@@ -131,11 +132,6 @@
       <div class="hero-cta hero-fade">
         <a class="btn btn-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%D8%8C%20%D9%88%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D8%B5%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%20%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%A8%D9%8A%20%D9%88%D8%A7%D9%84%D8%AD%D9%8A">أرسل صورة موقعك</a>
         <a class="btn btn-ghost" href="tel:+966500000000">اتصل الآن</a>
-      </div>
-      <div class="hero-meta hero-fade">
-        <span><b>٨ خدمات</b> تحت سقف واحد</span>
-        <span><b>عرض سعر مكتوب</b> قبل التنفيذ</span>
-        <span><b>معاينة ومقاسات</b> على الطبيعة</span>
       </div>
       <p class="hero-cap" aria-live="polite"></p>
       <div class="hero-bars" role="group" aria-label="صور الواجهة">
@@ -159,54 +155,38 @@
     </div>
   </section>
 
-  <!-- TRUST -->
-  <section class="trust">
-    <div class="wrap trust-grid">
-      <div class="trust-item">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M4 16v4h4M20 8V4h-4M9 15l6-6"/></svg>
-        <div><b>معاينة ومقاسات أولاً</b><span>نزور الموقع ونقيس على الطبيعة قبل أي سعر.</span></div>
-      </div>
-      <div class="trust-item">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>
-        <div><b>عرض سعر مكتوب</b><span>بنود وخامات مكتوبة قبل بدء التنفيذ.</span></div>
-      </div>
-      <div class="trust-item">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-        <div><b>الرياض وجميع المناطق</b><span>ننفذ في الرياض وجميع مناطق المملكة.</span></div>
-      </div>
-      <div class="trust-item">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10 12 4l8 6M6 10v10h12V10"/></svg>
-        <div><b>٨ خدمات تحت سقف واحد</b><span>من مظلة السيارة حتى الهنجر الصناعي.</span></div>
-      </div>
+  <!-- STANDARDS -->
+  <section class="standards" aria-label="معايير التنفيذ">
+    <div class="wrap standards-in">
+      <p class="standards-label">معايير نراعيها في كل تنفيذ</p>
+      <ul>
+        <li><b>ميلان مدروس</b><span>لتصريف مياه المطر بعيداً عن الجدار والمدخل</span></li>
+        <li><b>تثبيت يقاوم الرياح</b><span>قواعد وربط يناسبان ارتفاع الهيكل وانكشافه</span></li>
+        <li><b>خامة تناسب المناخ</b><span>اختيار يراعي حرارة الرياض والغبار وسهولة التنظيف</span></li>
+        <li><b>ظل وتهوية معاً</b><span>تغطية تخفف الشمس دون حبس الهواء تحتها</span></li>
+      </ul>
     </div>
   </section>
-
-  <!-- MARQUEE -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>مظلات سيارات <i></i></span><span>سواتر خصوصية <i></i></span><span>برجولات جلسات <i></i></span><span>قرميد <i></i></span><span>ترميم <i></i></span><span>هناجر <i></i></span><span>مستودعات <i></i></span><span>شبوك <i></i></span><span>الرياض <i></i></span><span>جميع مناطق المملكة <i></i></span>
-      <span>مظلات سيارات <i></i></span><span>سواتر خصوصية <i></i></span><span>برجولات جلسات <i></i></span><span>قرميد <i></i></span><span>ترميم <i></i></span><span>هناجر <i></i></span><span>مستودعات <i></i></span><span>شبوك <i></i></span><span>الرياض <i></i></span><span>جميع مناطق المملكة <i></i></span>
-    </div>
   </div>
 
   <!-- SERVICES -->
   <section class="chapter wrap" id="services">
     <div class="sec-head rv">
       <h2>خدماتنا</h2>
-      <p>قطاعان واضحان: فلل ومنازل، وتجاري وصناعي. اختر خدمتك وأرسل صورة المكان عبر واتساب، ونرتب المعاينة والمقاسات.</p>
+      <p>قطاعان واضحان: فلل ومنازل، وتجاري وصناعي. في الرياض تحكم الشمس والغبار والمطر الموسمي اختيار كل خامة وكل ميلان، لذلك تُبنى كل خدمة على ظروف موقعها لا على مقاس جاهز.</p>
     </div>
 
     <div class="track">
       <div class="track-side rv">
         <p class="track-tag">القطاع السكني والفلل</p>
         <h3>ظل وخصوصية وجلسات لبيتك</h3>
-        <p>مظلات تحمي سيارتك من شمس الرياض، سواتر تمنحك الخصوصية، وبرجولات تصنع جلسة خارجية تليق ببيتك.</p>
-        <a class="btn btn-dark" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1">اطلب معاينة <span class="arrow" aria-hidden="true">←</span></a>
+        <p>سيارة تقف طوال اليوم تحت شمس صيف تتجاوز حرارتها ما يتحمله الطلاء والمقصورة، وسطح مكشوف للجيران، وحوش لا يُستخدم نصف السنة. هذه المشاكل الثلاث لها حلول مختلفة الخامة والميلان والارتفاع.</p>
+        <a class="btn btn-dark" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1">ابدأ بصورة الموقع <span class="arrow" aria-hidden="true">←</span></a>
       </div>
       <div>
         <article class="svc-row rv">
           <div class="svc-photo"><img src="/images/mazallat-car.webp" width="1600" height="900" alt="مظلة سيارات بشرائح ألمنيوم" loading="lazy"></div>
-          <div><h4>مظلات</h4><p>مظلات سيارات ومداخل وجلسات، قماش PVC وبولي إيثيلين وشينكو ولكسان وكابولي.</p></div>
+          <div><h4>مظلات</h4><p>للسيارات والمداخل والجلسات. قماش PVC أو HDPE لظل خفيف، لكسان لضوء مع حماية من المطر، وكابولي حيث لا مكان لأعمدة أمامية. الميلان يُضبط لتصريف المطر لا لتجميعه.</p></div>
           <div class="svc-links">
             <a class="svc-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%85%D8%B8%D9%84%D8%A7%D8%AA">اطلب عرض سعر <span class="arrow" aria-hidden="true">←</span></a>
             <a class="svc-more" href="/mazallat-riyadh/">تفاصيل الخدمة</a>
@@ -214,7 +194,7 @@
         </article>
         <article class="svc-row rv">
           <div class="svc-photo"><img src="/images/sawatir-slats.webp" width="800" height="600" alt="سواتر شرائح للخصوصية" loading="lazy"></div>
-          <div><h4>سواتر</h4><p>سواتر خصوصية للأسطح والأحواش، حديد وخشبية وقماش ولكسان، بارتفاع يناسب موقعك.</p></div>
+          <div><h4>سواتر</h4><p>للأسطح والأحواش المكشوفة. شرائح حديد أو ألمنيوم بفتحات توازن الستر مع مرور الهواء، أو قماش ولكسان حيث يهم الوزن والضوء. الارتفاع يُحسب من زاوية نظر الجار لا من رقم ثابت.</p></div>
           <div class="svc-links">
             <a class="svc-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D8%B3%D9%88%D8%A7%D8%AA%D8%B1">اطلب عرض سعر <span class="arrow" aria-hidden="true">←</span></a>
             <a class="svc-more" href="/sawatir-riyadh/">تفاصيل الخدمة</a>
@@ -222,7 +202,7 @@
         </article>
         <article class="svc-row rv">
           <div class="svc-photo"><img src="/images/barjolat-shadows.webp" width="800" height="600" alt="برجولة جلسة بظلال شرائح" loading="lazy"></div>
-          <div><h4>برجولات</h4><p>برجولات جلسات وحدائق بتصميم يناسب مساحة الموقع وخيارات تغطية متعددة.</p></div>
+          <div><h4>برجولات</h4><p>جلسات حدائق وأسطح بسقف شرائح يرشّح الشمس ويترك الهواء يتحرك، أو تغطية كاملة حيث تريد ظلاً تاماً وحماية من الغبار والمطر.</p></div>
           <div class="svc-links">
             <a class="svc-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D8%A8%D8%B1%D8%AC%D9%88%D9%84%D8%A7%D8%AA">اطلب عرض سعر <span class="arrow" aria-hidden="true">←</span></a>
             <a class="svc-more" href="/barjolat-riyadh/">تفاصيل الخدمة</a>
@@ -230,7 +210,7 @@
         </article>
         <article class="svc-row rv">
           <div class="svc-photo"><img src="/images/qarmid-roof.webp" width="800" height="600" alt="سطح قرميد" loading="lazy"></div>
-          <div><h4>قرميد</h4><p>تركيب قرميد للأسطح والمظلات والمداخل بمظهر يليق بواجهة البيت.</p></div>
+          <div><h4>قرميد</h4><p>للأسطح والمداخل والمظلات. شكل يليق بالواجهة، مع طبقة عزل وتصريف تحت القرميد لأن المظهر وحده لا يمنع التسرب.</p></div>
           <div class="svc-links">
             <a class="svc-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%82%D8%B1%D9%85%D9%8A%D8%AF">اطلب عرض سعر <span class="arrow" aria-hidden="true">←</span></a>
             <a class="svc-more" href="/qarmid-riyadh/">تفاصيل الخدمة</a>
@@ -238,7 +218,7 @@
         </article>
         <article class="svc-row rv">
           <div class="svc-photo"><img src="/images/tarmim-interior.webp" width="800" height="600" alt="أعمال ترميم وتشطيب" loading="lazy"></div>
-          <div><h4>ترميم</h4><p>أعمال ترميم وتشطيب تُحدد بنودها بعد معاينة حالة الموقع.</p></div>
+          <div><h4>ترميم</h4><p>تشققات، تسربات، تشطيبات متعبة من الحرارة والغبار. تُفحص الحالة أولاً ثم تُكتب البنود، لأن علاج السبب قبل المظهر هو ما يوقف عودة المشكلة.</p></div>
           <div class="svc-links">
             <a class="svc-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D8%AA%D8%B1%D9%85%D9%8A%D9%85">اطلب عرض سعر <span class="arrow" aria-hidden="true">←</span></a>
             <a class="svc-more" href="/tarmim-riyadh/">تفاصيل الخدمة</a>
@@ -251,13 +231,13 @@
       <div class="track-side rv">
         <p class="track-tag">القطاع التجاري والصناعي</p>
         <h3>هياكل حديدية للمشاريع والمنشآت</h3>
-        <p>هناجر ومستودعات وشبوك بمواصفات تُكتب بنداً بنداً في عرض السعر، من الهيكل حتى الإغلاق والتسوير.</p>
-        <a class="btn btn-dark" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D9%84%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%20%D9%88%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D9%8A">اطلب معاينة <span class="arrow" aria-hidden="true">←</span></a>
+        <p>مساحات مغطاة للتخزين والتشغيل، وحدود أراضٍ تحتاج تسويراً يصمد أمام الرياح والغبار. التفاصيل الهندسية في قسم القطاع التجاري والصناعي أسفل الصفحة.</p>
+        <a class="btn btn-dark" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%84%D9%84%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%20%D9%88%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D9%8A">ناقش مشروعك <span class="arrow" aria-hidden="true">←</span></a>
       </div>
       <div>
         <article class="svc-row rv">
           <div class="svc-photo"><img src="/images/hanajer-hall.webp" width="1200" height="900" alt="مستودع واسع بأرفف تخزين" loading="lazy"></div>
-          <div><h4>هناجر</h4><p>هياكل حديدية للمستودعات والورش والمزارع، بالمقاسات التي يحتاجها موقعك.</p></div>
+          <div><h4>هناجر</h4><p>هياكل حديدية ببحور واسعة للمستودعات والورش والمزارع، مع مراعاة أحمال الرياح وارتفاع التخزين وحركة المعدات داخل المبنى.</p></div>
           <div class="svc-links">
             <a class="svc-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%87%D9%86%D8%A7%D8%AC%D8%B1">اطلب عرض سعر <span class="arrow" aria-hidden="true">←</span></a>
             <a class="svc-more" href="/hanajer-riyadh/">تفاصيل الخدمة</a>
@@ -265,7 +245,7 @@
         </article>
         <article class="svc-row rv">
           <div class="svc-photo"><img src="/images/industrial-hall.webp" width="1400" height="875" alt="مستودع واسع بأرفف عالية" loading="lazy"></div>
-          <div><h4>مستودعات</h4><p>بناء وتجهيز مستودعات للتخزين والتشغيل، من الهيكل حتى الإغلاق.</p></div>
+          <div><h4>مستودعات</h4><p>من الهيكل حتى الإغلاق: تغطية وتكسية وعزل حراري خيارات تُناقش حسب طبيعة البضاعة وحساسية الحرارة داخل المستودع.</p></div>
           <div class="svc-links">
             <a class="svc-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%85%D8%B3%D8%AA%D9%88%D8%AF%D8%B9%D8%A7%D8%AA">اطلب عرض سعر <span class="arrow" aria-hidden="true">←</span></a>
             <a class="svc-more" href="/mustawdaat-riyadh/">تفاصيل الخدمة</a>
@@ -273,7 +253,7 @@
         </article>
         <article class="svc-row rv">
           <div class="svc-photo"><img src="/images/shubook-fence.webp" width="800" height="600" alt="شبك تسوير" loading="lazy"></div>
-          <div><h4>شبوك</h4><p>شبوك وتسوير للأراضي والمزارع والمواقع الصناعية.</p></div>
+          <div><h4>شبوك</h4><p>تسوير أراضٍ ومزارع ومواقع صناعية، بأعمدة وشدّات تتحمل الرياح، وبوابات بمقاسات دخول المعدات والشاحنات.</p></div>
           <div class="svc-links">
             <a class="svc-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D8%B4%D8%A8%D9%88%D9%83">اطلب عرض سعر <span class="arrow" aria-hidden="true">←</span></a>
             <a class="svc-more" href="/shubook-riyadh/">تفاصيل الخدمة</a>
@@ -299,44 +279,44 @@
       <p class="work-note rv">صور توضيحية لأنواع التنفيذ والخامات، وسنضيف صور مشاريعنا المنفذة هنا. اضغط أي صورة لتكبيرها أو طلب مشروع مشابه.</p>
       <div class="work-grid">
         <figure class="work-item wide rv-clip" data-cat="residential">
-          <img src="/images/gallery-dubai-pool.webp" width="1000" height="650" alt="برجولة جلسة خارجية" loading="lazy">
-          <figcaption>برجولة جلسة خارجية</figcaption>
+          <img src="/images/gallery-dubai-pool.webp" width="1000" height="650" alt="برجولة جلسة بشرائح تظليل" loading="lazy">
+          <figcaption>برجولة جلسة — شرائح تظليل تسمح بمرور الهواء وتخفف شمس الظهيرة</figcaption>
+        </figure>
+        <figure class="work-item rv-clip" data-cat="residential">
+          <img src="/images/material-pergola.webp" width="800" height="600" alt="تفاصيل سقف برجولة" loading="lazy">
+          <figcaption>سقف برجولة — اختيار التغطية بين الظل الكامل والضوء المرشّح</figcaption>
+        </figure>
+        <figure class="work-item tall rv-clip" data-cat="screens">
+          <img src="/images/gallery-sawatir-fence.webp" width="700" height="900" alt="ساتر خصوصية بشرائح" loading="lazy">
+          <figcaption>ساتر خصوصية — فتحات شرائح توازن الستر مع التهوية</figcaption>
+        </figure>
+        <figure class="work-item rv-clip" data-cat="industrial">
+          <img src="/images/gallery-warehouse-door.webp" width="900" height="650" alt="بوابة مستودع واسعة" loading="lazy">
+          <figcaption>مستودع وبوابة — فتحة دخول بمقاس حركة المعدات</figcaption>
         </figure>
         <figure class="work-item rv-clip" data-cat="residential">
           <img src="/images/featured-pergola-seating.webp" width="1200" height="900" alt="جلسة مظللة بسقف شرائح" loading="lazy">
-          <figcaption>جلسة مظللة</figcaption>
-        </figure>
-        <figure class="work-item tall rv-clip" data-cat="screens">
-          <img src="/images/gallery-sawatir-fence.webp" width="700" height="900" alt="ساتر خصوصية" loading="lazy">
-          <figcaption>ساتر خصوصية</figcaption>
-        </figure>
-        <figure class="work-item rv-clip" data-cat="industrial">
-          <img src="/images/hanajer-hall.webp" width="1200" height="900" alt="مستودع بأرفف تخزين واسعة" loading="lazy">
-          <figcaption>مستودع واسع</figcaption>
-        </figure>
-        <figure class="work-item rv-clip" data-cat="residential">
-          <img src="/images/barjolat-shadows.webp" width="800" height="600" alt="مظلة شرائح بظلال متدرجة" loading="lazy">
-          <figcaption>مظلة شرائح</figcaption>
+          <figcaption>جلسة مظللة — ظل متحرك يتغير مع زاوية الشمس</figcaption>
         </figure>
         <figure class="work-item rv-clip" data-cat="industrial">
           <img src="/images/mustawdaat-racking.webp" width="800" height="600" alt="مستودع بأرفف تخزين" loading="lazy">
-          <figcaption>مستودع تخزين</figcaption>
+          <figcaption>مستودع تخزين — ارتفاع صافٍ يناسب الأرفف والرافعات</figcaption>
         </figure>
         <figure class="work-item tall rv-clip" data-cat="screens">
-          <img src="/images/gallery-tiles.webp" width="700" height="900" alt="قرميد سطح" loading="lazy">
-          <figcaption>قرميد سطح</figcaption>
+          <img src="/images/material-tiles.webp" width="800" height="600" alt="تفاصيل قرميد سطح" loading="lazy">
+          <figcaption>قرميد سطح — تراكب القطع وتصريف المطر تحتها</figcaption>
         </figure>
         <figure class="work-item wide rv-clip" data-cat="residential">
           <img src="/images/gallery-pool-pergola.webp" width="1000" height="700" alt="مظلة بجانب مسبح" loading="lazy">
-          <figcaption>مظلة بجانب مسبح</figcaption>
+          <figcaption>مظلة بجانب مسبح — خامة تتحمل الرطوبة وسهلة التنظيف من الغبار</figcaption>
         </figure>
         <figure class="work-item rv-clip" data-cat="industrial">
-          <img src="/images/gallery-warehouse-door.webp" width="900" height="650" alt="بوابة مستودع" loading="lazy">
-          <figcaption>مستودع وبوابة</figcaption>
+          <img src="/images/material-steel-mesh.webp" width="800" height="600" alt="تفاصيل شبك تسوير حديدي" loading="lazy">
+          <figcaption>شبوك تسوير — شبك وشدّات تتحمل الرياح على الحدود الطويلة</figcaption>
         </figure>
-        <figure class="work-item rv-clip" data-cat="residential">
-          <img src="/images/gallery-villa-twilight.webp" width="800" height="1000" alt="فيلا عند الغروب" loading="lazy">
-          <figcaption>واجهة فيلا</figcaption>
+        <figure class="work-item rv-clip" data-cat="screens">
+          <img src="/images/material-slats.webp" width="800" height="600" alt="تفاصيل شرائح ساتر" loading="lazy">
+          <figcaption>شرائح ساتر — زاوية الشرائح تحدد الخصوصية ومرور الهواء</figcaption>
         </figure>
       </div>
     </div>
@@ -353,10 +333,14 @@
         <div class="decide-step" data-step="rec">
           <h3><i>١</i> ما الذي تحتاجه؟</h3>
           <div class="decide-opts">
-            <button type="button" class="decide-opt rv sel" data-rec="shade"><b>ظل فوق السيارة</b><span>السيارة تقف تحت الشمس طوال اليوم</span></button>
-            <button type="button" class="decide-opt rv" data-rec="privacy"><b>خصوصية من الجيران</b><span>السطح أو الحوش مكشوف</span></button>
-            <button type="button" class="decide-opt rv" data-rec="seating"><b>جلسة خارجية</b><span>مكان مظلل للجلوس في الحديقة أو السطح</span></button>
-            <button type="button" class="decide-opt rv" data-rec="storage"><b>تخزين صناعي</b><span>مساحة مغطاة للتخزين أو التشغيل</span></button>
+            <button type="button" class="decide-opt rv sel" data-rec="shade"><b>مظلات</b><span>ظل فوق السيارة أو المدخل</span></button>
+            <button type="button" class="decide-opt rv" data-rec="privacy"><b>سواتر</b><span>خصوصية للسطح أو الحوش</span></button>
+            <button type="button" class="decide-opt rv" data-rec="seating"><b>برجولات</b><span>جلسة خارجية مظللة</span></button>
+            <button type="button" class="decide-opt rv" data-rec="tiles"><b>قرميد</b><span>سطح أو مدخل بمظهر القرميد</span></button>
+            <button type="button" class="decide-opt rv" data-rec="renovation"><b>ترميم</b><span>إصلاح وتشطيب قائم</span></button>
+            <button type="button" class="decide-opt rv" data-rec="hangar"><b>هناجر</b><span>هيكل حديدي واسع البحر</span></button>
+            <button type="button" class="decide-opt rv" data-rec="warehouse"><b>مستودعات</b><span>تخزين وتشغيل مغطى</span></button>
+            <button type="button" class="decide-opt rv" data-rec="fencing"><b>شبوك</b><span>تسوير أرض أو موقع</span></button>
           </div>
         </div>
         <div class="decide-step" data-step="area">
@@ -380,7 +364,7 @@
         <div class="swap">
           <p class="tag">الخدمة المقترحة</p>
           <h3>مظلات سيارات</h3>
-          <p>ظل ثابت فوق السيارة يحميها من شمس الرياض. أرسل صورة الموقف والمقاس التقريبي ونرتب المعاينة.</p>
+          <p>ظل ثابت فوق السيارة يحميها من شمس الرياض. اختيار الخامة: قماش PVC أو HDPE لظل خفيف سريع، ولكسان أو ألمنيوم حيث تريد حماية من المطر والغبار معاً.</p>
         </div>
         <a class="btn btn-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B8%D9%84%D8%A9%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1">اطلب هذه الخدمة</a>
       </div>
@@ -394,25 +378,30 @@
     </div>
     <div class="wrap">
       <div class="sec-head rv">
-        <h2>الهناجر والمستودعات والشبوك</h2>
-        <p>للقطاع التجاري والصناعي: هياكل حديدية بمواصفات تُكتب بنداً بنداً في عرض السعر قبل بدء العمل.</p>
+        <h2>قدرات القطاع التجاري والصناعي</h2>
+        <p>لأصحاب المنشآت والمقاولين والمطورين: ننفذ الهيكل والتكسية والتسوير، ونستقبل المخططات وجداول الكميات عبر واتساب للدراسة والتسعير.</p>
       </div>
       <div class="ind-cols">
         <div class="ind-col">
-          <h3>هناجر</h3>
-          <p>هياكل حديدية للمستودعات والورش والمزارع، بالمقاسات التي يحتاجها موقعك.</p>
-          <a href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%87%D9%86%D8%AC%D8%B1">اطلب عرض سعر <span class="arrow" aria-hidden="true">←</span></a>
+          <h3>تصنيع وتركيب الهياكل الحديدية</h3>
+          <p>هياكل هناجر ومستودعات ببحور وارتفاعات حسب الاستخدام، مع مراعاة أحمال الرياح وحركة الرافعات والمعدات داخل المبنى.</p>
         </div>
         <div class="ind-col">
-          <h3>مستودعات</h3>
-          <p>بناء وتجهيز مستودعات للتخزين والتشغيل، من الهيكل حتى الإغلاق.</p>
-          <a href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D9%85%D8%B3%D8%AA%D9%88%D8%AF%D8%B9">اطلب عرض سعر <span class="arrow" aria-hidden="true">←</span></a>
+          <h3>التكسية والعزل</h3>
+          <p>خيارات تغطية وتكسية جدران، منها ألواح الساندوتش بانل المعزولة، تُناقش حسب حساسية البضاعة للحرارة ومتطلبات التشغيل.</p>
         </div>
         <div class="ind-col">
-          <h3>شبوك</h3>
-          <p>شبوك وتسوير للأراضي والمزارع والمواقع الصناعية.</p>
-          <a href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1%20%D8%B4%D8%A8%D9%88%D9%83">اطلب عرض سعر <span class="arrow" aria-hidden="true">←</span></a>
+          <h3>مخططات وجداول كميات</h3>
+          <p>عندك مخطط تنفيذي أو جدول كميات BOQ؟ أرسله عبر واتساب مع موقع المشروع، وندرس البنود ونرد عليك بما يمكن تنفيذه وتسعيره.</p>
         </div>
+        <div class="ind-col">
+          <h3>تنسيق متطلبات المشروع</h3>
+          <p>متطلبات الجهات ذات العلاقة والتراخيص تختلف حسب طبيعة المشروع وموقعه، لذلك تُؤكد وتُنسق قبل التنفيذ ولا تُفترض مسبقاً.</p>
+        </div>
+      </div>
+      <div class="ind-cta rv">
+        <a class="btn btn-wa" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D9%85%D8%AE%D8%B7%D8%B7%20%2F%20%D8%AC%D8%AF%D9%88%D9%84%20%D9%83%D9%85%D9%8A%D8%A7%D8%AA%20BOQ%20%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%B5%D9%86%D8%A7%D8%B9%D9%8A%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AF%D8%B1%D8%A7%D8%B3%D8%AA%D9%87%20%D9%88%D8%AA%D8%B3%D8%B9%D9%8A%D8%B1%D9%87">أرسل مخططك أو جدول الكميات عبر واتساب</a>
+        <a class="ind-link" href="/hanajer-riyadh/">تفاصيل خدمة الهناجر <span class="arrow" aria-hidden="true">←</span></a>
       </div>
     </div>
   </section>
@@ -449,8 +438,21 @@
         <div class="faq-a"><div><p>يعتمد السعر على المساحة والخامة ونوع الهيكل وحالة الموقع وسهولة الوصول إليه، لذلك لا نعطي رقماً نهائياً بالمتر قبل المعاينة. بعد أخذ المقاسات يصلك عرض سعر مكتوب بالبنود والخامات، فتقارن وتعتمد قبل بدء التنفيذ.</p></div></div>
       </div>
       <div class="faq-item">
-        <button type="button" class="faq-q" aria-expanded="false">ما الخامات المتوفرة للمظلات والسواتر؟<span class="faq-icon" aria-hidden="true"></span></button>
-        <div class="faq-a"><div><p>للمظلات: قماش PVC وبولي إيثيلين وشينكو ولكسان وكابولي. وللسواتر: حديد وخشبية وقماش ولكسان. نساعدك في اختيار الخامة المناسبة لحرارة الرياض والغبار وحسب ميزانيتك، وتُكتب الخامة المختارة في عرض السعر.</p></div></div>
+        <button type="button" class="faq-q" aria-expanded="false">كيف أختار خامة المظلة أو الساتر؟<span class="faq-icon" aria-hidden="true"></span></button>
+        <div class="faq-a"><div>
+          <p>الاختيار يعتمد على ما تريده من الخامة: ظل فقط، أم ضوء مع حماية من المطر، أم خصوصية مع تهوية. هذا دليل نوعي سريع، والخامة النهائية تُكتب في عرض السعر:</p>
+          <div class="faq-table-wrap"><table class="faq-table">
+            <thead><tr><th>الخامة</th><th>الظل والضوء</th><th>الحرارة والغبار</th><th>الصيانة</th><th>تناسب</th></tr></thead>
+            <tbody>
+              <tr><th>قماش PVC</th><td>ظل كثيف، ضوء قليل تحتها</td><td>يصد المطر، والغبار يتراكم على سطحه</td><td>غسيل دوري للماء والغبار</td><td>مظلات سيارات وجلسات بميزانية مدروسة</td></tr>
+              <tr><th>HDPE</th><td>ظل مرشّح مع مرور هواء</td><td>يخفف الحرارة تحتها، ولا يصد المطر</td><td>تنظيف خفيف، قماش منسوج</td><td>جلسات ومواقف حيث التهوية أهم من المطر</td></tr>
+              <tr><th>لكسان</th><td>ضوء طبيعي مع حماية من المطر</td><td>قد يحبس الحرارة إن لم تُترك فتحات تهوية</td><td>تنظيف بحذر حتى لا تخدش اللوح</td><td>مداخل وأسطح تريد إضاءتها دون كشفها</td></tr>
+              <tr><th>ألمنيوم / شرائح معدنية</th><td>ظل وخصوصية بزاوية الشرائح</td><td>يتحمل الغبار والمطر، ويسخن تحت الشمس المباشرة</td><td>الأقل صيانة، غسيل بالماء يكفي غالباً</td><td>سواتر ومظلات دائمة بمظهر معماري</td></tr>
+            </tbody>
+          </table></div>
+          <p>للسواتر تحديداً: الشرائح المعدنية للخصوصية مع التهوية، والقماش حيث الوزن مهم، واللكسان حيث تريد ضوءاً دون كشف.</p>
+        </div></div>
+      </div>
       </div>
       <div class="faq-item">
         <button type="button" class="faq-q" aria-expanded="false">كم تستغرق مدة التنفيذ؟<span class="faq-icon" aria-hidden="true"></span></button>
@@ -466,19 +468,32 @@
   <!-- CTA -->
   <section class="cta wrap" id="contact">
     <p class="cta-word" data-parallax="-18">شبكة التميز</p>
-    <p class="cta-line rv">جاهز لمعاينة موقعك؟</p>
-    <p class="rv">اختر حيّك إن أردت، ثم أرسل صورة المكان عبر واتساب. نرتب المعاينة والمقاسات، ويصلك عرض سعر مكتوب قبل التنفيذ. مقر عملنا الرياض، وننفذ في جميع مناطق المملكة.</p>
-    <div class="chips rv" role="group" aria-label="اختر الحي">
-      <button type="button" class="chip" data-wa-suffix="، حي الملقا">الملقا</button>
-      <button type="button" class="chip" data-wa-suffix="، حي النرجس">النرجس</button>
-      <button type="button" class="chip" data-wa-suffix="، حي الياسمين">الياسمين</button>
-      <button type="button" class="chip" data-wa-suffix="، حي حطين">حطين</button>
-      <button type="button" class="chip" data-wa-suffix="، حي القيروان">القيروان</button>
-      <button type="button" class="chip" data-wa-suffix="، حي آخر في الرياض">حي آخر</button>
-      <button type="button" class="chip" data-wa-suffix="، خارج الرياض">خارج الرياض</button>
+    <p class="cta-line rv">من أين نبدأ؟</p>
+    <p class="rv">اختر منطقتك، ثم أرسل صورة المكان والمقاس التقريبي عبر واتساب. صورة واحدة تختصر أسئلة كثيرة عن الخامة والميلان والتثبيت المناسب لموقعك.</p>
+    <div class="chip-rows rv">
+      <div class="chip-row">
+        <p class="chip-label">أحياء سكنية</p>
+        <div class="chips" role="group" aria-label="اختر الحي السكني">
+          <button type="button" class="chip" data-wa-suffix="، حي الملقا">الملقا</button>
+          <button type="button" class="chip" data-wa-suffix="، حي النرجس">النرجس</button>
+          <button type="button" class="chip" data-wa-suffix="، حي الياسمين">الياسمين</button>
+          <button type="button" class="chip" data-wa-suffix="، حي حطين">حطين</button>
+          <button type="button" class="chip" data-wa-suffix="، حي القيروان">القيروان</button>
+        </div>
+      </div>
+      <div class="chip-row">
+        <p class="chip-label">مناطق صناعية وتجارية</p>
+        <div class="chips" role="group" aria-label="اختر المنطقة الصناعية">
+          <button type="button" class="chip" data-wa-suffix="، حي السلي">السلي</button>
+          <button type="button" class="chip" data-wa-suffix="، الصناعية الثانية">الصناعية الثانية</button>
+          <button type="button" class="chip" data-wa-suffix="، حي العزيزية">العزيزية</button>
+          <button type="button" class="chip" data-wa-suffix="، حي الشفا">الشفا</button>
+          <button type="button" class="chip" data-wa-suffix="، خارج الرياض">خارج الرياض</button>
+        </div>
+      </div>
     </div>
     <div class="cta-actions rv">
-      <a class="btn btn-wa cta-wa" data-wa-base="السلام عليكم، أرغب في معاينة وعرض سعر" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%88%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1">اطلب معاينة عبر واتساب</a>
+      <a class="btn btn-wa cta-wa" data-wa-base="السلام عليكم، أرغب في معاينة وعرض سعر" href="https://wa.me/966500000000?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%88%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1">ابدأ عبر واتساب</a>
       <a class="btn btn-outline" href="tel:+966500000000">اتصال مباشر</a>
     </div>
   </section>
@@ -498,8 +513,11 @@
         <li><a href="/mazallat-riyadh/">مظلات الرياض</a></li>
         <li><a href="/sawatir-riyadh/">سواتر الرياض</a></li>
         <li><a href="/barjolat-riyadh/">برجولات الرياض</a></li>
+        <li><a href="/qarmid-riyadh/">قرميد الرياض</a></li>
+        <li><a href="/tarmim-riyadh/">ترميم الرياض</a></li>
         <li><a href="/hanajer-riyadh/">هناجر الرياض</a></li>
         <li><a href="/mustawdaat-riyadh/">مستودعات الرياض</a></li>
+        <li><a href="/shubook-riyadh/">شبوك الرياض</a></li>
       </ul>
     </div>
     <div>
@@ -514,7 +532,7 @@
   </div>
   <div class="wrap footer-bottom">
     <span>© <span class="year">2026</span> مؤسسة شبكة التميز</span>
-    <span>معاينة ومقاسات · عرض سعر مكتوب · تنفيذ في جميع مناطق المملكة</span>
+    <span>مظلات وسواتر وهناجر — الرياض وجميع مناطق المملكة</span>
   </div>
 </footer>
 

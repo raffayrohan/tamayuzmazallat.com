@@ -52,10 +52,10 @@
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-  doc.querySelectorAll(".rv,.rv-clip,.trust-item,.ind-col").forEach(function (el) {
+  doc.querySelectorAll(".rv,.rv-clip,.ind-col").forEach(function (el) {
     var sibs = el.parentElement ? [].slice.call(el.parentElement.children).filter(function (c) {
       return c.classList && (c.classList.contains("rv") || c.classList.contains("rv-clip") ||
-        c.classList.contains("trust-item") || c.classList.contains("ind-col"));
+        c.classList.contains("ind-col"));
     }) : [];
     el.style.setProperty("--i", Math.max(0, Math.min(sibs.indexOf(el), 6)));
     io.observe(el);
@@ -248,16 +248,24 @@
   /* ---------- decision help: 3 taps (need -> area -> location) ---------- */
   var REC = {
     ar: {
-      shade: ["مظلات سيارات", "ظل ثابت فوق السيارة يحميها من شمس الرياض. أرسل صورة الموقف والمقاس التقريبي ونرتب المعاينة.", "مظلة سيارات"],
-      privacy: ["سواتر خصوصية", "ساتر بارتفاع وخامة يناسبان السطح أو الحوش، حديد أو خشبية أو قماش أو لكسان.", "سواتر خصوصية"],
-      seating: ["برجولات جلسات", "برجولة جلسة خارجية بتصميم يناسب مساحة موقعك، مع خيارات تغطية متعددة.", "برجولة جلسة"],
-      storage: ["هناجر ومستودعات", "هيكل حديدي للتخزين أو التشغيل، بمواصفات تُكتب بنداً بنداً في عرض السعر.", "هنجر أو مستودع"]
+      shade: ["مظلات سيارات ومداخل", "ظل ثابت فوق السيارة يحميها من شمس الرياض. اختيار الخامة: قماش PVC أو HDPE لظل خفيف سريع، ولكسان أو ألمنيوم حيث تريد حماية من المطر والغبار معاً.", "مظلة"],
+      privacy: ["سواتر خصوصية", "ساتر بارتفاع يُحسب من زاوية نظر الجار. اختيار الخامة: شرائح ألمنيوم أو حديد للخصوصية مع التهوية، وقماش حيث الوزن مهم، ولكسان لضوء دون كشف.", "سواتر خصوصية"],
+      seating: ["برجولات جلسات", "برجولة جلسة خارجية بتصميم يناسب مساحة موقعك. اختيار التغطية: شرائح لظل مرشّح وهواء متحرك، أو تغطية كاملة لظل تام وحماية من الغبار والمطر.", "برجولة جلسة"],
+      tiles: ["قرميد أسطح ومداخل", "قرميد بمظهر يليق بالواجهة، مع عزل وتصريف تحته حتى لا يتحول المظهر إلى تسرب. يُناقش نوع القرميد ولونه مع شكل البيت القائم.", "قرميد"],
+      renovation: ["ترميم وتشطيب", "نبدأ بفحص سبب المشكلة — تشقق أو تسرب أو تشطيب متعب من الحرارة — ثم تُكتب بنود الإصلاح. أرسل صوراً قريبة للمواضع المتضررة.", "ترميم"],
+      hangar: ["هناجر هياكل حديدية", "هيكل واسع البحر للمستودعات والورش والمزارع. اختيار التكسية: صاج أو ساندوتش بانل معزول حسب حساسية ما بالداخل للحرارة.", "هنجر"],
+      warehouse: ["مستودعات تخزين وتشغيل", "من الهيكل حتى الإغلاق، بارتفاع صافٍ يناسب الأرفف والرافعات. العزل الحراري خيار يُناقش حسب طبيعة البضاعة.", "مستودع"],
+      fencing: ["شبوك وتسوير", "تسوير حدود بأعمدة وشدّات تتحمل الرياح، وبوابات بمقاسات المعدات. اختيار الشبك يعتمد على طول الحد والغرض: حماية، خصوصية، أم تحديد ملكية.", "شبوك"]
     },
     en: {
-      shade: ["Car shades", "Fixed shade over your car against the Riyadh sun. Send a photo of the parking spot and rough measurements, and we arrange a site visit.", "a car shade"],
-      privacy: ["Privacy screens", "A screen at the right height and material for your roof or yard — steel, wood-effect, fabric or Lexan.", "privacy screens"],
-      seating: ["Pergolas", "An outdoor seating pergola designed around your space, with several roofing options.", "a pergola"],
-      storage: ["Hangars & warehouses", "A steel structure for storage or operations, with specifications itemised in the written quote.", "a hangar or warehouse"]
+      shade: ["Car & entrance shades", "Fixed shade over your car against the Riyadh sun. Material pairing: PVC or HDPE fabric for light, fast shade; Lexan or aluminium where you want rain and dust cover together.", "a shade"],
+      privacy: ["Privacy screens", "A screen whose height is worked out from the neighbour’s sightline. Material pairing: aluminium or steel slats for privacy with ventilation, fabric where weight matters, Lexan for light without exposure.", "privacy screens"],
+      seating: ["Pergolas", "An outdoor seating pergola designed around your space. Cover pairing: slats for filtered shade and moving air, or full cover for complete shade and dust and rain protection.", "a pergola"],
+      tiles: ["Roof & entrance tiles", "Tiles that suit the facade, with insulation and drainage beneath so the finish does not become a leak. Tile type and colour are matched to the existing house.", "roof tiles"],
+      renovation: ["Renovation & finishing", "We start by finding the cause — cracking, leaks, or finishes worn by heat — then scope the repair. Send close-up photos of the damaged areas.", "renovation work"],
+      hangar: ["Steel hangars", "A wide-span frame for warehouses, workshops and farms. Cladding pairing: sheet or insulated sandwich panels, depending on how heat-sensitive the contents are.", "a hangar"],
+      warehouse: ["Storage & operations warehouses", "From frame to cladding, with clear height for racking and forklifts. Thermal insulation is an option discussed against what you store.", "a warehouse"],
+      fencing: ["Fencing & boundaries", "Boundary fencing with posts and tensioning that stand up to wind, and gates sized for equipment. Mesh choice depends on boundary length and purpose: security, privacy, or marking ownership.", "fencing"]
     }
   };
   var dRes = doc.querySelector(".decide-result");
