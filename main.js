@@ -169,6 +169,26 @@
     });
   }
 
+  /* ---------- nav scrollspy (desktop active underline) ---------- */
+  var spyLinks = {};
+  doc.querySelectorAll('.nav > a[href^="#"]').forEach(function (a) {
+    spyLinks[a.getAttribute("href").slice(1)] = a;
+  });
+  if ("IntersectionObserver" in window && Object.keys(spyLinks).length) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        Object.keys(spyLinks).forEach(function (k) {
+          spyLinks[k].classList.toggle("active", k === en.target.id);
+        });
+      });
+    }, { rootMargin: "-38% 0px -55% 0px" });
+    Object.keys(spyLinks).forEach(function (id) {
+      var sec = doc.getElementById(id);
+      if (sec) spy.observe(sec);
+    });
+  }
+
   /* ---------- mobile menu ---------- */
   var burger = doc.querySelector(".burger");
   if (burger) {
